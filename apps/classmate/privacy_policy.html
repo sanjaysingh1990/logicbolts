@@ -1,358 +1,70 @@
-<!DOCTYPE html>
-<html class="light" lang="en">
-
-<head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Privacy Policy - Student Homework Tracker</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-        rel="stylesheet" />
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#4cbfe6",
-                        "background-light": "#f6f7f8",
-                        "background-dark": "#111d21",
-                        "surface-light": "#ffffff",
-                        "surface-dark": "#1c2a30",
-                    },
-                    fontFamily: {
-                        "display": ["Lexend", "sans-serif"]
-                    },
-                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
-                    boxShadow: {
-                        'soft': '0 10px 40px -10px rgba(76, 191, 230, 0.15)',
-                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02)',
-                    }
-                },
-            },
-        }
-    </script>
-    <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        body {
-            min-height: max(884px, 100dvh);
-        }
-    </style>
-</head>
-
-<body
-    class="bg-background-light dark:bg-background-dark font-display text-[#0e171b] dark:text-gray-100 antialiased h-screen flex flex-col overflow-hidden">
-    <main class="flex-1 overflow-y-auto no-scrollbar px-6 pb-10 pt-6">
-        <div class="mt-2 mb-6 animate-fade-in-up">
-            <div class="flex items-center gap-2 mb-3">
-                <span
-                    class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Legal</span>
-                <span class="text-xs text-gray-400 font-medium">• Last updated: January 1, 2026</span>
-            </div>
-            <h1 class="text-[28px] font-bold leading-tight tracking-tight text-[#0e171b] dark:text-white mb-2">Privacy
-                Policy</h1>
-            <p class="text-[#508495] dark:text-gray-400 text-base">Your privacy is important to us</p>
-        </div>
-
-        <div class="space-y-6 text-[#0e171b] dark:text-gray-200">
-            <div class="prose-p:leading-relaxed prose-p:text-base prose-p:text-[#3a505c] dark:prose-p:text-gray-300">
-                <p class="mb-6">
-                    ClassMate+ ("we", "our", or "us") is committed to protecting your privacy. This
-                    Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile
-                    application.
-                </p>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">info</span>
-                    Information We Collect
-                </h2>
-                <div class="space-y-4">
-                    <div>
-                        <h3 class="text-base font-bold mb-2 text-[#0e171b] dark:text-white">Personal Information</h3>
-                        <ul class="space-y-2 ml-4">
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Email address (for account
-                                    creation and authentication)</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Profile information (name, avatar
-                                    - optional)</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold mb-2 text-[#0e171b] dark:text-white">Academic Data</h3>
-                        <ul class="space-y-2 ml-4">
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Homework assignments and
-                                    deadlines</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Exam schedules and study
-                                    plans</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Subject and class
-                                    information</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Achievement and statistics
-                                    data</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold mb-2 text-[#0e171b] dark:text-white">Usage Information</h3>
-                        <ul class="space-y-2 ml-4">
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">App usage analytics (via Firebase
-                                    Analytics)</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Crash reports (via Firebase
-                                    Crashlytics)</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Device information and app
-                                    preferences</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">how_to_reg</span>
-                    How We Use Your Information
-                </h2>
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">Provide and maintain the
-                            app's core functionality</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">Sync your data across devices
-                            via cloud backup</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">Send notifications about
-                            upcoming deadlines and exams</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">Improve app performance and
-                            fix bugs</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">Analyze usage patterns to
-                            enhance user experience</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">cloud_sync</span>
-                    Data Storage and Security
-                </h2>
-                <div class="space-y-4">
-                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                        Your data is stored securely using industry-standard encryption:
-                    </p>
-                    <ul class="space-y-3">
-                        <li class="flex items-start gap-3">
-                            <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                            <span class="text-sm font-medium text-gray-600 dark:text-gray-300"><strong>Local
-                                    Storage:</strong> Data is stored locally on your device using encrypted
-                                databases</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                            <span class="text-sm font-medium text-gray-600 dark:text-gray-300"><strong>Cloud
-                                    Backup:</strong> Optional cloud sync uses Firebase/Supabase with end-to-end
-                                encryption</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                            <span
-                                class="text-sm font-medium text-gray-600 dark:text-gray-300"><strong>Authentication:</strong>
-                                Secure authentication via Firebase Auth</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">share</span>
-                    Data Sharing
-                </h2>
-                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-                    We do not sell, trade, or rent your personal information to third parties. We may share data only in
-                    the following circumstances:
-                </p>
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300"><strong>Service
-                                Providers:</strong> Firebase, Supabase for backend services (bound by strict privacy
-                            agreements)</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300"><strong>Legal
-                                Requirements:</strong> When required by law or to protect our rights</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300"><strong>With Your
-                                Consent:</strong> When you explicitly authorize data sharing</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">admin_panel_settings</span>
-                    Your Rights
-                </h2>
-                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
-                    You have the following rights regarding your personal data:
-                </p>
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300"><strong>Access:</strong>
-                            Request a copy of your personal data</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300"><strong>Correction:</strong>
-                            Update or correct inaccurate information</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300"><strong>Deletion:</strong>
-                            Request deletion of your account and all associated data</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300"><strong>Export:</strong>
-                            Download your data in a portable format</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300"><strong>Opt-out:</strong>
-                            Disable analytics and non-essential data collection</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">child_care</span>
-                    Children's Privacy
-                </h2>
-                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                    Our app is designed for students of all ages. We do not knowingly collect personal information from
-                    children under 13 without parental consent. If you are a parent or guardian and believe your child
-                    has provided us with personal information, please contact us to request deletion.
-                </p>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">notifications</span>
-                    Notifications
-                </h2>
-                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                    We send push notifications to remind you about upcoming deadlines and exams. You can control
-                    notification preferences in the app settings or your device settings at any time.
-                </p>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">update</span>
-                    Changes to This Policy
-                </h2>
-                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                    We may update this Privacy Policy from time to time. We will notify you of any changes by posting
-                    the new Privacy Policy in the app and updating the "Last updated" date. Continued use of the app
-                    after changes constitutes acceptance of the updated policy.
-                </p>
-            </div>
-
-            <div class="bg-primary/10 dark:bg-primary/20 p-6 rounded-2xl border border-primary/20">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-[#0e171b] dark:text-white">
-                    <span class="material-symbols-outlined text-primary">contact_support</span>
-                    Contact Us
-                </h2>
-                <p class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed mb-4">
-                    If you have any questions about this Privacy Policy or wish to exercise your rights, please contact
-                    us:
-                </p>
-                <ul class="space-y-2">
-                    <li class="flex items-center gap-3">
-                        <span class="material-symbols-outlined text-primary text-[18px]">email</span>
-                        <span
-                            class="text-sm font-medium text-gray-700 dark:text-gray-200">support@logicbolts.com, logicbolts@gmail.com</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <span class="material-symbols-outlined text-primary text-[18px]">language</span>
-                        <span
-                            class="text-sm font-medium text-gray-700 dark:text-gray-200">https://logicbolts.com/</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div
-                class="flex gap-4 bg-gray-50 dark:bg-gray-800/30 p-4 rounded-xl border border-gray-100 dark:border-gray-700/30">
-                <span class="material-symbols-outlined text-primary">verified_user</span>
-                <p class="text-sm text-gray-700 dark:text-gray-200 font-medium leading-snug">
-                    <strong>Your trust matters:</strong> We are committed to transparency and protecting your privacy.
-                    This policy is designed to help you understand how we handle your information.
-                </p>
-            </div>
-        </div>
-    </main>
-</body>
-
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy - ClassMate+</title><meta name="description" content="Privacy Policy for the ClassMate+ homework and exam planner app."><link rel="canonical" href="https://www.logicbolts.si/apps/classmate/privacy_policy.html">
+<meta property="og:title" content="Privacy Policy - ClassMate+"><meta property="og:description" content="Privacy Policy for the ClassMate+ homework and exam planner app."><meta property="og:type" content="website">
+<meta property="og:image" content="https://www.logicbolts.si/apps/classmate/assets/icon-512.png"><meta name="theme-color" content="#4cbfe6">
+<link rel="icon" href="assets/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"><style>
+:root{--bg:#f6f8fa;--surface:#fff;--text:#0e171b;--muted:#4f6672;--primary:#1aa3d6;--primary-soft:#e4f5fb;--line:#e1e8ed;--hero1:#e9f8fd;--hero2:#f6f8fa;--shadow:0 10px 40px -12px rgba(26,163,214,.25)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d171b;--surface:#16252b;--text:#eaf2f5;--muted:#9db3bd;--primary:#4cbfe6;--primary-soft:#173441;--line:#233842;--hero1:#10303b;--hero2:#0d171b;--shadow:0 10px 40px -12px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Lexend,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--primary)}img{max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}.narrow{max-width:760px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px}
+nav a:hover,nav a.on{color:var(--text);background:var(--primary-soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px;border:0;font-size:16px;box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.soon{background:var(--surface);color:var(--muted);border:1px dashed var(--line);box-shadow:none}
+.hero{background:linear-gradient(180deg,var(--hero1),var(--hero2));padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
+.hero p.lead{font-size:18px;color:var(--muted);margin:0 0 24px}.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pill{display:inline-block;background:var(--primary-soft);color:var(--primary);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.phones{display:flex;justify-content:center;gap:14px}
+.phone{width:200px;border-radius:30px;border:6px solid #0b1215;background:#0b1215;overflow:hidden;box-shadow:var(--shadow)}
+.phone img{display:block;width:100%}.phone:nth-child(2){margin-top:34px}
+.mock{width:100%;max-width:340px;aspect-ratio:9/16;border-radius:34px;background:linear-gradient(160deg,#4cbfe6,#2a4bef);display:grid;place-items:center;box-shadow:var(--shadow)}
+.mock img{width:46%;border-radius:22%}
+section.block{padding:52px 0}h2.sec{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+p.sub{color:var(--muted);margin:0 0 28px;max-width:640px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+a.card{text-decoration:none;color:inherit;display:block;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card h3{margin:12px 0 4px;font-size:17px;line-height:1.3}.card p{margin:0;color:var(--muted);font-size:14.5px}
+.ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.ms{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:24px;line-height:1;font-feature-settings:'liga';-webkit-font-feature-settings:'liga'}
+.band{background:var(--primary-soft);border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.band h2{margin:0 0 6px;font-size:26px}.band p{margin:0;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:10px}
+a.row{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--text)}
+a.row:hover{border-color:var(--primary)}a.row b{display:block;font-size:15.5px;font-weight:600}a.row span.d{color:var(--muted);font-size:14px}
+a.row .arrow{margin-left:auto;color:var(--muted)}
+.page{padding:44px 0 56px}.page h1{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0 0 6px;letter-spacing:-.015em}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px}
+.doc h2{font-size:20px;margin:30px 0 8px}.doc p{margin:0 0 12px;color:var(--muted)}.doc p.lead{font-size:17.5px;color:var(--text)}
+.doc ul{margin:0 0 12px;padding-left:22px;color:var(--muted)}.doc li{margin:6px 0}
+.tip{background:var(--primary-soft);border-radius:16px;padding:16px 18px;margin-top:28px;display:flex;gap:12px}.tip b{color:var(--primary)}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.toc a{font-size:13.5px;text-decoration:none;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:0 16px}
+details summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}details summary::after{content:'+';color:var(--primary);font-size:22px;line-height:1}
+details[open] summary::after{content:'\2212'}details p{margin:0 0 14px;color:var(--muted)}
+footer.foot{border-top:1px solid var(--line);margin-top:30px;padding:34px 0;color:var(--muted);font-size:14px}
+footer.foot .wrap{display:flex;gap:22px;flex-wrap:wrap;align-items:center}footer.foot a{color:var(--muted)}footer.foot .sp{margin-left:auto}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.phones{margin-top:10px}.band{grid-template-columns:1fr}header.top .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}nav{margin-left:0}}
+@media(max-width:480px){.phone{width:150px;border-width:5px;border-radius:24px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon-120.png" alt="">ClassMate+</a><nav><a href="index.html">Home</a><a href="help.html">Help</a><a href="faq.html">FAQ</a><a href="support.html">Support</a></nav></div></header>
+<main class="page"><div class="wrap narrow doc"><div class="pill">Legal</div><h1>Privacy Policy</h1>
+<div class="meta">ClassMate+ by LogicBolts &middot; Last updated 25 November 2026</div>
+<div class="toc"><a href="#s0">Overview</a><a href="#s1">Information stored on your device</a><a href="#s2">Google Drive backup (optional)</a><a href="#s3">Analytics and crash reports</a><a href="#s4">AI features</a><a href="#s5">Photos, microphone and notifications</a><a href="#s6">Advertising and purchases</a><a href="#s7">Contacting us</a><a href="#s8">Sharing of information</a><a href="#s9">Your choices and rights</a><a href="#s10">Data retention and security</a><a href="#s11">Children</a><a href="#s12">Changes to this policy</a><a href="#s13">Contact</a></div><h2 id="s0">Overview</h2><p>ClassMate+ (&quot;we&quot;, &quot;us&quot;) is a homework, exam and class planner for students, published by LogicBolts. It is built to keep your information on your device: we do not run servers that store your homework, exams, classes or profile, and you do not need an account to use the app. This policy explains what stays on your device, the few optional services the app can talk to, and the choices you have.</p><h2 id="s1">Information stored on your device</h2><p>The following is saved locally on your phone and is never uploaded to us:</p><ul><li>Subjects, homework, exams, classes and timetable entries you create.</li><li>Achievements, streaks, XP and weekly statistics.</li><li>Your profile name and photo (if you set one) and your app settings.</li><li>Scheduled reminders, which are created by your device&#x27;s notification system.</li></ul><p>You can delete all of it at any time by clearing the app&#x27;s data or uninstalling the app.</p><h2 id="s2">Google Drive backup (optional)</h2><p>If you choose to back up, you sign in with Google and the app stores one backup file in a hidden, private folder (&quot;app data&quot;) in your own Google Drive. We never receive or see that file; only this app on your devices can read it. The app asks for the Drive &#x27;app data&#x27; permission and your basic Google profile (name, email address and photo) so it can show which account is connected.</p><ul><li>Backups can be manual or automatic (hourly, weekly or monthly, or off). You choose in Settings &gt; Backup &amp; Restore.</li><li>The backup contains your subjects, homework, exams, classes, notifications, achievements, profile and app settings. Photos attached to homework are not included.</li><li>Restoring replaces the data on the device with the backup.</li><li>You can disconnect at any time. To delete the backup file, remove ClassMate+ under Manage apps in your Google Drive settings.</li></ul><p>ClassMate+&#x27;s use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements. We use Google user data only to provide the backup and restore feature you ask for. We do not share it, sell it, use it for advertising, or let people read it.</p><h2 id="s3">Analytics and crash reports</h2><p>We use Firebase Analytics and Firebase Crashlytics (Google) to understand which features are used and to fix crashes.</p><ul><li>They collect an anonymous app-instance ID, device model, operating system and app version, language, usage events and crash logs.</li><li>They do not receive the content of your homework, exams, classes or profile.</li></ul><h2 id="s4">AI features</h2><p>Some features, such as smart add and the study assistant, can run on your device. When a feature uses cloud AI, the text you type for that request is sent to Google&#x27;s Gemini models through Firebase AI to produce an answer, and is handled under Google&#x27;s terms. Your stored homework is not uploaded unless you include it in a request. Do not enter sensitive personal information into AI requests. An optional on-device AI model may be downloaded to your phone; it runs locally.</p><h2 id="s5">Photos, microphone and notifications</h2><p>We only ask for a permission when you use the related feature.</p><ul><li>Photos you choose for your profile or attachments are stored on your device.</li><li>Voice input uses your device&#x27;s speech recognition service.</li><li>Notifications and reminders are scheduled on your device.</li></ul><h2 id="s6">Advertising and purchases</h2><p>The free version shows ads served by Google AdMob, which may use your device&#x27;s advertising identifier and similar data under Google&#x27;s policies. You can reset or limit the advertising identifier in your device settings. Premium purchases are processed by the App Store or Google Play, and subscription status is managed through RevenueCat, which receives an anonymous app user ID and your purchase status but no homework data.</p><h2 id="s7">Contacting us</h2><p>If you use Contact Support or Send Feedback, the app opens your email app with a message addressed to logicbolts@gmail.com. We only receive what you choose to send, including any screenshot you attach.</p><h2 id="s8">Sharing of information</h2><p>We do not sell your personal information. Data is shared only with the service providers named above (Google Firebase, Google AdMob, Google Drive and RevenueCat) as needed to run those features, when required by law, or with your consent.</p><h2 id="s9">Your choices and rights</h2><ul><li>Turn off or disconnect Google Drive backup at any time.</li><li>Delete your data by clearing the app&#x27;s data or uninstalling the app.</li><li>Reset your advertising identifier in your device settings.</li><li>Ask us to access, correct or delete any information we hold (see Contact) and we will respond promptly.</li></ul><h2 id="s10">Data retention and security</h2><p>Your content lives on your device and in your own Google Drive, so you control how long it is kept. Data sent to Google or RevenueCat is retained under their own policies. We use the security features of your device and of Google&#x27;s services to protect the data the app handles, but no method of storage or transmission is completely secure.</p><h2 id="s11">Children</h2><p>The app is intended for students. We do not knowingly collect personal information from children under 13. Homework data stays on the device, and optional services such as Google sign-in are subject to their own age requirements. If you are a parent or guardian and believe a child has sent us personal information, contact us and we will delete it.</p><h2 id="s12">Changes to this policy</h2><p>We may update this policy from time to time. We will post the new version here and in the app and change the &quot;Last updated&quot; date. Continued use after a change means you accept the updated policy.</p><h2 id="s13">Contact</h2><p>Questions or requests about this policy: logicbolts@gmail.com.</p></div></main>
+<footer class="foot"><div class="wrap"><span>&copy; 2026 LogicBolts &middot; ClassMate+</span>
+<a href="privacy_policy.html">Privacy Policy</a><a href="terms_of_service.html">Terms of Service</a>
+<a href="support.html">Support</a><a class="sp" href="mailto:logicbolts@gmail.com">logicbolts@gmail.com</a></div></footer></body></html>

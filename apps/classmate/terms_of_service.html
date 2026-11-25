@@ -1,461 +1,70 @@
-<!DOCTYPE html>
-<html class="light" lang="en">
-
-<head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Terms of Service - Student Homework Tracker</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-        rel="stylesheet" />
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "primary": "#4cbfe6",
-                        "background-light": "#f6f7f8",
-                        "background-dark": "#111d21",
-                        "surface-light": "#ffffff",
-                        "surface-dark": "#1c2a30",
-                    },
-                    fontFamily: {
-                        "display": ["Lexend", "sans-serif"]
-                    },
-                    borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" },
-                    boxShadow: {
-                        'soft': '0 10px 40px -10px rgba(76, 191, 230, 0.15)',
-                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02)',
-                    }
-                },
-            },
-        }
-    </script>
-    <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        body {
-            min-height: max(884px, 100dvh);
-        }
-    </style>
-</head>
-
-<body
-    class="bg-background-light dark:bg-background-dark font-display text-[#0e171b] dark:text-gray-100 antialiased h-screen flex flex-col overflow-hidden">
-    <main class="flex-1 overflow-y-auto no-scrollbar px-6 pb-10 pt-6">
-        <div class="mt-2 mb-6 animate-fade-in-up">
-            <div class="flex items-center gap-2 mb-3">
-                <span
-                    class="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">Legal</span>
-                <span class="text-xs text-gray-400 font-medium">• Effective: January 1, 2026</span>
-            </div>
-            <h1 class="text-[28px] font-bold leading-tight tracking-tight text-[#0e171b] dark:text-white mb-2">Terms of
-                Service</h1>
-            <p class="text-[#508495] dark:text-gray-400 text-base">Please read these terms carefully before using our
-                app</p>
-        </div>
-
-        <div class="space-y-6 text-[#0e171b] dark:text-gray-200">
-            <div class="prose-p:leading-relaxed prose-p:text-base prose-p:text-[#3a505c] dark:prose-p:text-gray-300">
-                <p class="mb-6">
-                    Welcome to ClassMate+. By downloading, accessing, or using our mobile application, you
-                    agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do
-                    not use the app.
-                </p>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">description</span>
-                    Acceptance of Terms
-                </h2>
-                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
-                    By creating an account or using Student Homework Tracker, you confirm that:
-                </p>
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">You are at least 13 years
-                            old, or have parental/guardian consent</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">You have the legal capacity
-                            to enter into these Terms</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">You will use the app in
-                            compliance with all applicable laws</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">account_circle</span>
-                    User Accounts
-                </h2>
-                <div class="space-y-4">
-                    <div>
-                        <h3 class="text-base font-bold mb-2 text-[#0e171b] dark:text-white">Account Creation</h3>
-                        <ul class="space-y-2 ml-4">
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">You must provide accurate and
-                                    complete information during registration</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">You are responsible for
-                                    maintaining the confidentiality of your account credentials</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">You are responsible for all
-                                    activities that occur under your account</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Notify us immediately of any
-                                    unauthorized use of your account</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold mb-2 text-[#0e171b] dark:text-white">Account Termination</h3>
-                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                            We reserve the right to suspend or terminate your account if you violate these Terms or
-                            engage in fraudulent, abusive, or illegal activities.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">app_shortcut</span>
-                    Use of the App
-                </h2>
-                <div class="space-y-4">
-                    <div>
-                        <h3 class="text-base font-bold mb-2 text-[#0e171b] dark:text-white">Permitted Use</h3>
-                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
-                            Student Homework Tracker is designed to help you:
-                        </p>
-                        <ul class="space-y-2 ml-4">
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Organize and track homework
-                                    assignments</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Manage exam schedules and study
-                                    plans</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Track academic progress and
-                                    achievements</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Receive notifications for
-                                    upcoming deadlines</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-bold mb-2 text-[#0e171b] dark:text-white">Prohibited Activities</h3>
-                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
-                            You agree NOT to:
-                        </p>
-                        <ul class="space-y-2 ml-4">
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Use the app for any illegal or
-                                    unauthorized purpose</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Attempt to reverse engineer,
-                                    decompile, or hack the app</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Upload malicious code, viruses,
-                                    or harmful content</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Interfere with or disrupt the
-                                    app's servers or networks</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Impersonate others or create fake
-                                    accounts</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 flex-shrink-0"></div>
-                                <span class="text-sm text-gray-600 dark:text-gray-300">Scrape, harvest, or collect user
-                                    data without permission</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">copyright</span>
-                    Intellectual Property
-                </h2>
-                <div class="space-y-3">
-                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                        All content, features, and functionality of Student Homework Tracker, including but not limited
-                        to text, graphics, logos, icons, images, and software, are the exclusive property of Student
-                        Homework Tracker and are protected by copyright, trademark, and other intellectual property
-                        laws.
-                    </p>
-                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                        You retain ownership of the academic data you create and store in the app. By using our cloud
-                        sync feature, you grant us a limited license to store and process your data solely for the
-                        purpose of providing the service.
-                    </p>
-                </div>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">cloud_sync</span>
-                    Data and Privacy
-                </h2>
-                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
-                    Your use of the app is also governed by our Privacy Policy. Key points include:
-                </p>
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">Your data is stored securely
-                            using encryption</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">Cloud sync is optional and
-                            can be disabled at any time</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">You can export or delete your
-                            data at any time</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">We do not sell your personal
-                            information to third parties</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">gavel</span>
-                    Disclaimer of Warranties
-                </h2>
-                <div class="space-y-3">
-                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                        THE APP IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR
-                        IMPLIED. WE DO NOT GUARANTEE THAT:
-                    </p>
-                    <ul class="space-y-2 ml-4">
-                        <li class="flex items-start gap-3">
-                            <div class="w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 flex-shrink-0"></div>
-                            <span class="text-sm text-gray-600 dark:text-gray-300">The app will be uninterrupted,
-                                timely, secure, or error-free</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <div class="w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 flex-shrink-0"></div>
-                            <span class="text-sm text-gray-600 dark:text-gray-300">The results obtained from using the
-                                app will be accurate or reliable</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <div class="w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 flex-shrink-0"></div>
-                            <span class="text-sm text-gray-600 dark:text-gray-300">Any errors in the app will be
-                                corrected</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">shield</span>
-                    Limitation of Liability
-                </h2>
-                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                    TO THE MAXIMUM EXTENT PERMITTED BY LAW, STUDENT HOMEWORK TRACKER SHALL NOT BE LIABLE FOR ANY
-                    INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS
-                    OF DATA, LOSS OF PROFITS, OR LOSS OF USE, ARISING OUT OF OR RELATED TO YOUR USE OF THE APP.
-                </p>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">backup</span>
-                    Backup and Data Loss
-                </h2>
-                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
-                    While we implement industry-standard security measures and backup procedures:
-                </p>
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">You are responsible for
-                            maintaining your own backups of important data</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">We are not liable for any
-                            data loss, corruption, or deletion</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm font-medium text-gray-600 dark:text-gray-300">Use the export feature
-                            regularly to save copies of your data</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">update</span>
-                    Modifications to the App and Terms
-                </h2>
-                <div class="space-y-3">
-                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                        We reserve the right to modify, suspend, or discontinue the app (or any part thereof) at any
-                        time with or without notice. We may also update these Terms from time to time.
-                    </p>
-                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                        Continued use of the app after changes to these Terms constitutes your acceptance of the
-                        modified Terms. We will notify you of significant changes through the app or via email.
-                    </p>
-                </div>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">language</span>
-                    Governing Law
-                </h2>
-                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                    These Terms shall be governed by and construed in accordance with the laws of your jurisdiction,
-                    without regard to its conflict of law provisions. Any disputes arising from these Terms or your use
-                    of the app shall be resolved through binding arbitration or in the courts of your jurisdiction.
-                </p>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">link_off</span>
-                    Third-Party Services
-                </h2>
-                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-3">
-                    The app may integrate with third-party services such as:
-                </p>
-                <ul class="space-y-2 ml-4">
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm text-gray-600 dark:text-gray-300">Firebase (authentication, analytics,
-                            crashlytics)</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0"></div>
-                        <span class="text-sm text-gray-600 dark:text-gray-300">Supabase (cloud storage and sync)</span>
-                    </li>
-                </ul>
-                <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mt-3">
-                    Your use of these services is subject to their respective terms and privacy policies. We are not
-                    responsible for the practices of third-party services.
-                </p>
-            </div>
-
-            <div
-                class="bg-surface-light dark:bg-surface-dark p-6 rounded-2xl shadow-card border border-transparent dark:border-gray-800">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
-                    <span class="material-symbols-outlined text-primary">cancel</span>
-                    Termination
-                </h2>
-                <div class="space-y-3">
-                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                        You may terminate your account at any time by deleting the app and requesting account deletion
-                        through the app settings or by contacting us.
-                    </p>
-                    <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                        We may terminate or suspend your access immediately, without prior notice, if you breach these
-                        Terms. Upon termination, your right to use the app will cease immediately.
-                    </p>
-                </div>
-            </div>
-
-            <div class="bg-primary/10 dark:bg-primary/20 p-6 rounded-2xl border border-primary/20">
-                <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-[#0e171b] dark:text-white">
-                    <span class="material-symbols-outlined text-primary">contact_support</span>
-                    Contact Information
-                </h2>
-                <p class="text-sm text-gray-700 dark:text-gray-200 leading-relaxed mb-4">
-                    If you have any questions about these Terms of Service, please contact us:
-                </p>
-                <ul class="space-y-2">
-                    <li class="flex items-center gap-3">
-                        <span class="material-symbols-outlined text-primary text-[18px]">email</span>
-                        <span
-                            class="text-sm font-medium text-gray-700 dark:text-gray-200">support@logicbolts.com, logicbolts@gmail.com</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <span class="material-symbols-outlined text-primary text-[18px]">language</span>
-                        <span
-                            class="text-sm font-medium text-gray-700 dark:text-gray-200">https://logicbolts.com/</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div
-                class="flex gap-4 bg-gray-50 dark:bg-gray-800/30 p-4 rounded-xl border border-gray-100 dark:border-gray-700/30">
-                <span class="material-symbols-outlined text-primary">check_circle</span>
-                <p class="text-sm text-gray-700 dark:text-gray-200 font-medium leading-snug">
-                    <strong>By using Student Homework Tracker, you acknowledge that you have read, understood, and agree
-                        to be bound by these Terms of Service.</strong>
-                </p>
-            </div>
-        </div>
-    </main>
-</body>
-
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms of Service - ClassMate+</title><meta name="description" content="Terms of Service for the ClassMate+ homework and exam planner app."><link rel="canonical" href="https://www.logicbolts.si/apps/classmate/terms_of_service.html">
+<meta property="og:title" content="Terms of Service - ClassMate+"><meta property="og:description" content="Terms of Service for the ClassMate+ homework and exam planner app."><meta property="og:type" content="website">
+<meta property="og:image" content="https://www.logicbolts.si/apps/classmate/assets/icon-512.png"><meta name="theme-color" content="#4cbfe6">
+<link rel="icon" href="assets/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet"><style>
+:root{--bg:#f6f8fa;--surface:#fff;--text:#0e171b;--muted:#4f6672;--primary:#1aa3d6;--primary-soft:#e4f5fb;--line:#e1e8ed;--hero1:#e9f8fd;--hero2:#f6f8fa;--shadow:0 10px 40px -12px rgba(26,163,214,.25)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d171b;--surface:#16252b;--text:#eaf2f5;--muted:#9db3bd;--primary:#4cbfe6;--primary-soft:#173441;--line:#233842;--hero1:#10303b;--hero2:#0d171b;--shadow:0 10px 40px -12px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Lexend,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--primary)}img{max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}.narrow{max-width:760px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:9px}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:999px}
+nav a:hover,nav a.on{color:var(--text);background:var(--primary-soft)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px;border:0;font-size:16px;box-shadow:var(--shadow)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+.btn.soon{background:var(--surface);color:var(--muted);border:1px dashed var(--line);box-shadow:none}
+.hero{background:linear-gradient(180deg,var(--hero1),var(--hero2));padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
+.hero p.lead{font-size:18px;color:var(--muted);margin:0 0 24px}.cta{display:flex;gap:12px;flex-wrap:wrap}
+.pill{display:inline-block;background:var(--primary-soft);color:var(--primary);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.phones{display:flex;justify-content:center;gap:14px}
+.phone{width:200px;border-radius:30px;border:6px solid #0b1215;background:#0b1215;overflow:hidden;box-shadow:var(--shadow)}
+.phone img{display:block;width:100%}.phone:nth-child(2){margin-top:34px}
+.mock{width:100%;max-width:340px;aspect-ratio:9/16;border-radius:34px;background:linear-gradient(160deg,#4cbfe6,#2a4bef);display:grid;place-items:center;box-shadow:var(--shadow)}
+.mock img{width:46%;border-radius:22%}
+section.block{padding:52px 0}h2.sec{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 8px;letter-spacing:-.01em}
+p.sub{color:var(--muted);margin:0 0 28px;max-width:640px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 2px 6px rgba(0,0,0,.03)}
+a.card{text-decoration:none;color:inherit;display:block;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.card h3{margin:12px 0 4px;font-size:17px;line-height:1.3}.card p{margin:0;color:var(--muted);font-size:14.5px}
+.ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.ms{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:24px;line-height:1;font-feature-settings:'liga';-webkit-font-feature-settings:'liga'}
+.band{background:var(--primary-soft);border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.band h2{margin:0 0 6px;font-size:26px}.band p{margin:0;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:10px}
+a.row{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--text)}
+a.row:hover{border-color:var(--primary)}a.row b{display:block;font-size:15.5px;font-weight:600}a.row span.d{color:var(--muted);font-size:14px}
+a.row .arrow{margin-left:auto;color:var(--muted)}
+.page{padding:44px 0 56px}.page h1{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0 0 6px;letter-spacing:-.015em}
+.meta{color:var(--muted);font-size:14px;margin-bottom:26px}
+.doc h2{font-size:20px;margin:30px 0 8px}.doc p{margin:0 0 12px;color:var(--muted)}.doc p.lead{font-size:17.5px;color:var(--text)}
+.doc ul{margin:0 0 12px;padding-left:22px;color:var(--muted)}.doc li{margin:6px 0}
+.tip{background:var(--primary-soft);border-radius:16px;padding:16px 18px;margin-top:28px;display:flex;gap:12px}.tip b{color:var(--primary)}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:14px}.crumbs a{color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.toc a{font-size:13.5px;text-decoration:none;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:0 16px}
+details summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}details summary::after{content:'+';color:var(--primary);font-size:22px;line-height:1}
+details[open] summary::after{content:'\2212'}details p{margin:0 0 14px;color:var(--muted)}
+footer.foot{border-top:1px solid var(--line);margin-top:30px;padding:34px 0;color:var(--muted);font-size:14px}
+footer.foot .wrap{display:flex;gap:22px;flex-wrap:wrap;align-items:center}footer.foot a{color:var(--muted)}footer.foot .sp{margin-left:auto}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.phones{margin-top:10px}.band{grid-template-columns:1fr}header.top .wrap{height:auto;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}nav{margin-left:0}}
+@media(max-width:480px){.phone{width:150px;border-width:5px;border-radius:24px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon-120.png" alt="">ClassMate+</a><nav><a href="index.html">Home</a><a href="help.html">Help</a><a href="faq.html">FAQ</a><a href="support.html">Support</a></nav></div></header>
+<main class="page"><div class="wrap narrow doc"><div class="pill">Legal</div><h1>Terms of Service</h1>
+<div class="meta">ClassMate+ by LogicBolts &middot; Last updated 25 November 2026</div>
+<div class="toc"><a href="#s0">Acceptance of terms</a><a href="#s1">About the app</a><a href="#s2">Permitted use</a><a href="#s3">Your content and data</a><a href="#s4">Google Drive backup</a><a href="#s5">AI features</a><a href="#s6">Premium and purchases</a><a href="#s7">Ads and third-party services</a><a href="#s8">Intellectual property</a><a href="#s9">Disclaimer of warranties</a><a href="#s10">Limitation of liability</a><a href="#s11">Changes to the app and these terms</a><a href="#s12">Governing law</a><a href="#s13">Contact</a></div><h2 id="s0">Acceptance of terms</h2><p>By downloading or using ClassMate+ you agree to these Terms of Service and our Privacy Policy. If you do not agree, do not use the app. You confirm that you are at least 13 years old, or have permission from a parent or guardian, and that you will use the app in line with applicable law.</p><h2 id="s1">About the app</h2><p>ClassMate+ helps you organise homework, exams, classes and study progress. It works without an account. Some optional features, such as Google Drive backup, cloud AI and premium purchases, depend on third-party services.</p><h2 id="s2">Permitted use</h2><p>Use the app for lawful, personal study organisation. You agree not to:</p><ul><li>Use the app for any illegal or unauthorised purpose.</li><li>Reverse engineer, decompile, copy or tamper with the app or its protections.</li><li>Upload malicious code or attempt to disrupt the app or related services.</li><li>Use AI features to create harmful, abusive or unlawful content.</li><li>Resell or redistribute the app or collect data from other users.</li></ul><h2 id="s3">Your content and data</h2><p>You own the content you create in the app. It is stored on your device, and optionally in your own Google Drive if you turn on backup. We do not receive or store it. You are responsible for keeping your own backups and for the accuracy of what you enter.</p><h2 id="s4">Google Drive backup</h2><p>Backup and restore use your Google account and Google Drive storage and are subject to Google&#x27;s terms. Restoring a backup replaces the data on your device, so confirm before you restore. Backup relies on your internet connection and Google&#x27;s service and cannot be guaranteed.</p><h2 id="s5">AI features</h2><p>AI features may produce answers that are incomplete or wrong. Check important information, such as dates and deadlines, before relying on it. Text you send to cloud AI is processed as described in the Privacy Policy.</p><h2 id="s6">Premium and purchases</h2><p>Some features may require a paid plan. Purchases and subscriptions are billed through the App Store or Google Play. Subscriptions renew automatically unless you cancel at least 24 hours before the end of the period, and you can manage or cancel them in your store account settings. Refunds are handled by the store under its policies.</p><h2 id="s7">Ads and third-party services</h2><p>The free version shows ads. Ads, analytics, backup, AI and purchases are provided by third parties and are subject to their own terms and policies. We are not responsible for third-party services.</p><h2 id="s8">Intellectual property</h2><p>The app, including its software, design, text, graphics and logos, belongs to LogicBolts and is protected by copyright and other laws. We grant you a limited, non-exclusive, non-transferable licence to use the app for personal, non-commercial purposes.</p><h2 id="s9">Disclaimer of warranties</h2><p>The app is provided &quot;as is&quot; and &quot;as available&quot;, without warranties of any kind, express or implied. We do not guarantee that the app will be uninterrupted, error-free, or that reminders will always be delivered on time, as this depends on your device and operating system settings.</p><h2 id="s10">Limitation of liability</h2><p>To the maximum extent permitted by law, LogicBolts is not liable for any indirect, incidental, special or consequential damages, or for loss of data, grades, deadlines or profits, arising from your use of the app.</p><h2 id="s11">Changes to the app and these terms</h2><p>We may change, suspend or discontinue the app or any feature at any time, and may update these Terms. We will post the new version here and in the app. Continued use after a change means you accept it.</p><h2 id="s12">Governing law</h2><p>These Terms are governed by the laws that apply where you live, unless local law requires otherwise. Nothing here limits any consumer rights you have by law.</p><h2 id="s13">Contact</h2><p>Questions about these terms: logicbolts@gmail.com.</p></div></main>
+<footer class="foot"><div class="wrap"><span>&copy; 2026 LogicBolts &middot; ClassMate+</span>
+<a href="privacy_policy.html">Privacy Policy</a><a href="terms_of_service.html">Terms of Service</a>
+<a href="support.html">Support</a><a class="sp" href="mailto:logicbolts@gmail.com">logicbolts@gmail.com</a></div></footer></body></html>
