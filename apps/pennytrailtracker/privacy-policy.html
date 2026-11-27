@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — PennyTrailTracker</title>
+<meta name="description" content="How PennyTrailTracker handles your data.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <img src="assets/icon.png" alt="">
+    <span class="site-header__name">PennyTrailTracker</span>
+    <nav class="site-header__nav">
+      <a href="index.html">All topics</a>
+    </nav>
+  </div>
+</header>
+
+<main class="legal">
+  <span class="eyebrow">Legal</span>
+  <h1>Privacy Policy</h1>
+  <div class="updated-badge">Last updated: September 17, 2026</div>
+
+  <p>This policy explains what information PennyTrailTracker ("the app", "we", "us") collects, how it's used, and the choices you have. PennyTrailTracker is built to be local-first: your financial data lives on your device unless you explicitly turn on a feature that sends it elsewhere.</p>
+
+  <h2>Information stored on your device</h2>
+  <p>Transactions, accounts, budgets, goals, categories, and settings are stored locally on your device by default. We don't have access to this data unless you enable cloud backup.</p>
+
+  <h2>Information you choose to share</h2>
+  <table class="legal-table">
+    <thead>
+      <tr><th>Feature</th><th>What's sent</th><th>Where it goes</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Receipt / SMS scanning (cloud tier)</td>
+        <td>The raw text or photo you're scanning</td>
+        <td>Google Gemini, via Firebase AI Logic, to extract transaction details. Not stored beyond generating that response.</td>
+      </tr>
+      <tr>
+        <td>Receipt / SMS scanning (offline tier)</td>
+        <td>Nothing leaves your device</td>
+        <td>Processed entirely on-device</td>
+      </tr>
+      <tr>
+        <td>Daily AI Summary &amp; voice commands</td>
+        <td>Aggregate totals only (e.g. "spent $X this month"), or your spoken audio for a voice command — never individual transaction titles, notes, or merchant names beyond what a command itself names</td>
+        <td>Google Gemini, via Firebase AI Logic. Falls back to on-device processing or a static tip if unavailable.</td>
+      </tr>
+      <tr>
+        <td>Cloud backup / sync (if enabled)</td>
+        <td>Your full transaction and account data</td>
+        <td>Google Firebase (Firestore) and/or your connected Google Drive, so it can sync across your devices</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="muted">This app does not currently use a crash-reporting or analytics service — no separate row for that above because there's nothing to disclose yet. This section will be updated first if that changes.</p>
+
+  <h2>Third-party services we use</h2>
+  <ul>
+    <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gemini, via Firebase AI Logic</a> — for cloud-tier receipt scanning, voice commands, and the Daily AI Summary.</li>
+    <li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Google Firebase</a> (Firestore, Authentication, App Check) — for account sign-in and optional cloud backup.</li>
+    <li><a href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noopener">@fawazahmed0/currency-api</a> — a free, openly-licensed public exchange-rate API, for currency conversion. Requests carry no user or account data, only the currency codes being converted.</li>
+    <li>Google AdMob — shows ads on the Free plan. See "Ads" below.</li>
+  </ul>
+  <p class="muted">Each of these providers processes data under its own privacy terms in addition to this policy — see the links above and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a> for AdMob.</p>
+
+  <h2>Ads (Free plan only)</h2>
+  <p>The Free plan shows ads, served by Google AdMob, to support the app. Every paid plan — including Remove Ads — shows none at all.</p>
+  <ul>
+    <li>Ads are never based on your transaction data. We don't send AdMob your transaction titles, amounts, categories, notes, or any other financial information — ever, for any plan.</li>
+    <li>Where required (the EEA, UK, and similar regions), we ask for your consent before showing personalized ads, through Google's User Messaging Platform. You can change this choice later from <strong>About → Ad Choices</strong> in the app.</li>
+    <li>If you don't consent, or aren't asked because your region doesn't require it, ads still show — just not personalized to you.</li>
+    <li>AdMob may collect a device advertising identifier and general technical signals (device type, approximate location at a country/region level, app usage) under its own privacy policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
+  </ul>
+
+  <h2>What we don't do</h2>
+  <ul>
+    <li>We don't sell your data.</li>
+    <li>We don't use your transaction data for advertising — ad requests never carry any financial data, on any plan.</li>
+    <li>We don't read your data outside of what a feature you've explicitly enabled requires.</li>
+  </ul>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li><strong>Export:</strong> export all your data to CSV at any time from Settings.</li>
+    <li><strong>Delete:</strong> erase all local data — and, if you've used cloud backup, your cloud data too — from About → Delete All Data.</li>
+    <li><strong>Opt out of cloud AI:</strong> the offline model handles scanning and summaries with nothing leaving your device, at reduced accuracy.</li>
+    <li><strong>Ad choices:</strong> revisit your personalized-ads consent anytime from About → Ad Choices (Free plan only).</li>
+    <li><strong>Notifications:</strong> can be turned off entirely from your device's system settings.</li>
+  </ul>
+
+  <h2>Data retention</h2>
+  <p>Cloud-backed data (Firestore/Drive) is retained for as long as your account exists, and is deleted when you use About → Delete All Data or otherwise delete your account. We don't currently generate crash or diagnostic logs to retain, since no crash-reporting service is integrated.</p>
+
+  <h2>Children's privacy</h2>
+  <p>PennyTrailTracker is not directed at children under 13, and we do not knowingly collect data from them. If you believe a child has provided us data, contact us and we'll delete it.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes materially, we'll update the "Last updated" date above and, where required, notify you in the app.</p>
+
+  <h2>Contact us</h2>
+  <p>Questions about this policy or your data: <a href="mailto:logicbolts@gmail.com">logicbolts@gmail.com</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>© <span id="year"></span> PennyTrailTracker</span>
+    <a href="privacy-policy.html">Privacy</a>
+    <a href="terms-of-use.html">Terms</a>
+    <a href="licenses.html">Licenses</a>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
