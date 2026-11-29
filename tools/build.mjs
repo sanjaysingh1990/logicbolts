@@ -268,8 +268,8 @@ function contactBlock() {
     <p class="muted">Questions about a project, one of our apps, or working together? Reach us any way you like.</p>
     <ul class="contact-list">
       <li><span class="ic">${icon("mail")}</span><div><small>Email</small><a href="mailto:logicbolts@gmail.com">logicbolts@gmail.com</a></div></li>
-      <li><span class="ic">${icon("phone")}</span><div><small>Phone</small><a href="tel:+917251816128">+91 72518 16128</a></div></li>
-      <li><span class="ic">${icon("chat")}</span><div><small>WhatsApp</small><a href="https://wa.me/917251816128" target="_blank" rel="noopener">Message us</a></div></li>
+      <li><span class="ic">${icon("phone")}</span><div><small>Phone</small><a href="tel:+919520378648">+91 95203 78648</a></div></li>
+      <li><span class="ic">${icon("chat")}</span><div><small>WhatsApp</small><a href="https://wa.me/919520378648" target="_blank" rel="noopener">Message us</a></div></li>
       <li><span class="ic">${icon("pin")}</span><div><small>Studio</small><span class="v">Chandigarh, India</span></div></li>
     </ul>
   </div>
