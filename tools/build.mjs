@@ -264,6 +264,16 @@ const appRegions = (slug) => ({
 for (const p of data.products) pages[`apps/${p.slug}/index.html`] = appRegions(p.slug);
 pages["apps/_template/index.html"] = appRegions(null);
 
+/* Templates write site paths as "/assets/…", "/apps/…". Pages must not depend on
+   being served from the domain root (opening a file directly, or a preview under a
+   sub-folder, would break), so every root-relative href/src is rewritten relative
+   to the page: "/assets/x" on apps/petos/index.html becomes "../../assets/x". */
+function relativize(html, file) {
+  const depth = file.split("/").length - 1;
+  const prefix = depth ? "../".repeat(depth) : "./";
+  return html.replace(/\b(href|src)="\/(?!\/)([^"]*)"/g, (_, attr, rest) => `${attr}="${prefix}${rest}"`);
+}
+
 /* ---------------- run ---------------- */
 const stale = [];
 const problems = [];
@@ -281,6 +291,7 @@ for (const [file, regions] of Object.entries(pages)) {
     }
     after = after.replace(re, (_, a, b) => `${a}\n${render()}\n${b}`);
   }
+  after = relativize(after, file);
   if (after !== before) {
     if (CHECK) stale.push(file);
     else writeFileSync(path, after);

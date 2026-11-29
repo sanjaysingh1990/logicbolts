@@ -165,6 +165,20 @@
     if (empty) empty.hidden = shown > 0;
   }));
 
+  /* Opened straight from disk (file://): folder links like "apps/" would show a
+     directory listing, so point them at the folder's index.html. No effect online. */
+  if (location.protocol === "file:") {
+    $$("a[href]").forEach((a) => {
+      const href = a.getAttribute("href");
+      if (/^([a-z]+:|#)/i.test(href)) return;
+      const m = href.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
+      const path = m[1];
+      if (path === "" || path.endsWith("/") || path === "." || path === "..") {
+        a.setAttribute("href", (path ? path.replace(/\/?$/, "/") : "./") + "index.html" + (m[2] || "") + (m[3] || ""));
+      }
+    });
+  }
+
   /* Footer year */
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 })();
