@@ -18,6 +18,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://www.logicbolts.si";
@@ -712,7 +713,18 @@ pages["apps/_template/index.html"] = appRegions(null);
 function relativize(html, file) {
   const depth = file.split("/").length - 1;
   const prefix = depth ? "../".repeat(depth) : "./";
-  return html.replace(/\b(href|src)="\/(?!\/)([^"]*)"/g, (_, attr, rest) => `${attr}="${prefix}${rest}"`);
+  return versionAssets(html.replace(/\b(href|src)="\/(?!\/)([^"]*)"/g, (_, attr, rest) => `${attr}="${prefix}${rest}"`));
+}
+
+/* Cache busting: the host caches CSS/JS for hours, so a deploy could pair new HTML
+   with an old stylesheet. Each shared asset link gets ?v=<content hash>, which
+   changes whenever the file changes, forcing browsers to fetch the new version. */
+const VERSIONED = ["assets/css/site.css", "assets/js/site.js", "assets/css/more-apps.css"];
+const assetHash = Object.fromEntries(VERSIONED.map((p) =>
+  [p, createHash("sha256").update(readFileSync(join(ROOT, p))).digest("hex").slice(0, 10)]));
+function versionAssets(html) {
+  return html.replace(/\b(href|src)="((?:\.\.\/)+|\.\/)(assets\/(?:css|js)\/[\w.-]+\.(?:css|js))(?:\?v=[\w]+)?"/g,
+    (m, attr, pre, path) => (assetHash[path] ? `${attr}="${pre}${path}?v=${assetHash[path]}"` : m));
 }
 
 /* ---------------- run ---------------- */
