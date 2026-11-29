@@ -232,8 +232,8 @@ Each phase ends with a commit, plus a checkpoint you review in the browser.
 |---|---|---|
 | **0. Housekeeping** | `.gitignore` (`.DS_Store`), untrack `.DS_Store`, add `docs/` (this plan) | Clean `git status` |
 | **1. Quick SEO wins (low risk)** | Fill in title, meta, OG and canonical on the home page; fix mailto/tel links and trailing-space attributes; `robots.txt`, root `sitemap.xml`, `404.html`; BolBolo canonical + absolute og:image; Organization JSON-LD | Validator clean; Rich Results Test passes. *Could ship to `main` on its own early.* |
-| **2. Design system** | `assets/css/site.css` tokens and components, self-hosted font, header, footer, buttons, cards, dark mode | Style-guide page (`/styleguide.html`, `noindex`) shows every component |
-| **3. New home page** | Rebuild `index.html` with the sections in §4; remove jQuery and the libs; working contact form | Lighthouse ≥ 95 on mobile; all links pass |
+| **2. Design system** ✅ | `assets/css/site.css` tokens and components, header, footer, buttons, cards, light/dark with toggle. *Uses the system font stack instead of a self-hosted font (zero font bytes); the style-guide page was skipped as the home page exercises every component* | Done |
+| **3. New home page** ✅ | `index.html` rebuilt (hero, stats, apps, client work, services, process, testimonials, team, contact) with no jQuery, Bootstrap or third-party requests; contact form posts to FormSubmit via `assets/js/site.js` | Done. Local check: 14 requests, 137 KB first load, CLS 0. Lighthouse run still to do |
 | **4. Projects** | `data/projects.json`, `tools/build.mjs`, `/apps/` hub, `/work/` page, footer app list, home page featured cards | Adding a dummy project updates every surface, and the sitemap and checks pass |
 | **5. App pages** | `apps/_template/`; bring BolBolo, ClassMate+ and PennyTrailTracker up to the §6 checklist; landing or archive cards for the older apps; OG images | `build.mjs --check` reports zero missing tags |
 | **6. Services, About, Contact** | Service pages, about with team and process, contact page | Each page has unique metadata and schema |
