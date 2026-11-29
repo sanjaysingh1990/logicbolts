@@ -236,8 +236,8 @@ Each phase ends with a commit, plus a checkpoint you review in the browser.
 | **3. New home page** ✅ | `index.html` rebuilt (hero, stats, apps, client work, services, process, testimonials, team, contact) with no jQuery, Bootstrap or third-party requests; contact form posts to FormSubmit via `assets/js/site.js` | Done. Local check: 14 requests, 137 KB first load, CLS 0. Lighthouse run still to do |
 | **4. Projects** ✅ | `data/projects.json` + `tools/build.mjs` generate the home app and client grids, `/apps/` hub (with filters), `/work/` page, shared header/footer, "More apps" strips and the sitemap | Done. `node tools/build.mjs --check` passes |
 | **5. App pages** ✅ | `apps/_template/` (noindex, blocked in robots.txt); all four app pages pass the checklist; PennyTrailTracker gets a product intro above its support links at the same URL (store-linked URL kept); 1200×630 share images via `tools/og.mjs`; old `/helptopics/` pages canonicalise to `apps/classmate/` | Done |
-| **6. Services, About, Contact** | Service pages, about with team and process, contact page | Each page has unique metadata and schema |
-| **7. Polish** | Motion, micro-interactions, image optimisation (WebP/AVIF), accessibility pass, delete `lib/` and unused `img/` | Final QA checklist green |
+| **6. Services, About, Contact** ✅ | `/services/` + four service pages generated from `data/services.json` (Service + FAQPage JSON-LD); `/about/` and `/contact/`; team, testimonials, process and contact form shared from `data/company.json`; nav is now Apps · Work · Services · About · Start a project | Done |
+| **7. Polish** ✅ | Contrast fixes (accent/danger text tokens), hidden h2s on listing pages, page cross-fade (View Transitions), legacy `lib/ css/ js/ contactform/ img/` removed (80 files, 6.2 MB) | Done. Lighthouse CLI not run (needs an npm download) |
 
 ---
 

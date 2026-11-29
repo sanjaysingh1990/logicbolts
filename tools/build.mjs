@@ -14,7 +14,7 @@
 //   2. Add an entry to data/projects.json (icon + screenshots in assets/img/apps/).
 //   3. Run `node tools/build.mjs`, then `node tools/build.mjs --check`.
 
-import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -23,6 +23,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://www.logicbolts.si";
 const CHECK = process.argv.includes("--check");
 const data = JSON.parse(readFileSync(join(ROOT, "data/projects.json"), "utf8"));
+const { services } = JSON.parse(readFileSync(join(ROOT, "data/services.json"), "utf8"));
+const company = JSON.parse(readFileSync(join(ROOT, "data/company.json"), "utf8"));
 const sprite = readFileSync(join(ROOT, "tools/partials/sprite.html"), "utf8").trim();
 
 /* ---------------- helpers ---------------- */
@@ -36,9 +38,8 @@ function header({ home = false, current = "" } = {}) {
   const items = [
     ["apps", "Our apps", home ? "#apps" : "/apps/"],
     ["work", "Client work", home ? "#work" : "/work/"],
-    ["services", "Services", home ? "#services" : "/#services"],
-    ["process", "Process", home ? "#process" : "/#process"],
-    ["team", "Team", home ? "#team" : "/#team"],
+    ["services", "Services", home ? "#services" : "/services/"],
+    ["about", "About", "/about/"],
   ];
   const links = items
     .map(([key, label, href]) => `      <a href="${href}"${current === key ? ' aria-current="page"' : ""}>${label}</a>`)
@@ -53,7 +54,7 @@ function header({ home = false, current = "" } = {}) {
     </a>
     <nav class="nav" id="site-nav" aria-label="Main">
 ${links}
-      <a class="btn btn--sm" href="${home ? "#contact" : "/#contact"}">Start a project</a>
+      <a class="btn btn--sm" href="${home ? "#contact" : "/contact/"}"${current === "contact" ? ' aria-current="page"' : ""}>Start a project</a>
     </nav>
     <div class="header-actions">
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">
@@ -94,10 +95,15 @@ ${apps}
         <h2>Company</h2>
         <ul>
           <li><a href="/work/">Client work</a></li>
-          <li><a href="/#services">Services</a></li>
-          <li><a href="/#process">How we work</a></li>
-          <li><a href="/#team">Team</a></li>
-          <li><a href="/#contact">Contact</a></li>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/about/#process">How we work</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Services">
+        <h2>Services</h2>
+        <ul>
+${services.map((s) => `          <li><a href="/services/${s.slug}/">${esc(s.name)}</a></li>`).join("\n")}
         </ul>
       </nav>
       <nav aria-label="Support and legal">
@@ -132,7 +138,7 @@ function productCard(p, i, { home = false, layout = "auto" } = {}) {
   const badge = p.status === "live" ? '<span class="badge badge--live">Live</span>' : '<span class="badge badge--soon">Coming soon</span>';
   const chips = p.chips.map((c) => `<span class="chip">${esc(c)}</span>`).join("");
   const features = p.features.map((f) => `<li>${icon("check")}${esc(f)}</li>`).join("\n        ");
-  const notifyHref = home ? "#contact" : `/?topic=${encodeURIComponent(p.notifyTopic || "")}#contact`;
+  const notifyHref = home ? "#contact" : `/contact/?topic=${encodeURIComponent(p.notifyTopic || "")}`;
   const primary = p.status === "live"
     ? storeLinks(p)
     : `<a class="btn btn--sm" href="${notifyHref}" data-topic="${esc(p.notifyTopic)}">Notify me at launch</a>`;
@@ -226,6 +232,252 @@ function moreApps(currentSlug) {
 </section>`;
 }
 
+/* ---------------- shared blocks ---------------- */
+function serviceCards() {
+  return services.map((s, i) => `<article class="service reveal"${i ? ` style="--d:${(i * 0.06).toFixed(2)}s"` : ""}>
+    <div class="service-icon">${icon(s.icon)}</div>
+    <h3><a class="stretched" href="/services/${s.slug}/">${esc(s.name)}</a></h3>
+    <p>${esc(s.card)}</p>
+    <span class="service-more">Learn more ${icon("arrow")}</span>
+  </article>`).join("\n");
+}
+
+function processList() {
+  return company.process.map(([h, p], i) => `<li class="reveal"${i ? ` style="--d:${(i * 0.06).toFixed(2)}s"` : ""}><span class="dot" aria-hidden="true"></span><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join("\n");
+}
+
+function testimonials() {
+  return company.testimonials.map((t) => `<figure class="quote">
+    <svg class="mark" aria-hidden="true"><use href="#i-quote"/></svg>
+    <blockquote>${esc(t.text)}</blockquote>
+    <figcaption><span class="stars" aria-hidden="true">★★★★★</span> ${esc(t.source)}</figcaption>
+  </figure>`).join("\n");
+}
+
+function teamGrid() {
+  return company.team.map((m, i) => `<article class="member reveal"${i ? ` style="--d:${(i * 0.05).toFixed(2)}s"` : ""}><img src="${m.avatar}" alt="Illustrated avatar of ${esc(m.name)}" width="112" height="112" loading="lazy"><h3>${esc(m.name)}</h3><p>${esc(m.role)}</p><span class="chip yrs">${esc(m.years)} years</span></article>`).join("\n");
+}
+
+function contactBlock() {
+  const topics = ["A new mobile app", "A website or web app", "AI features for my product", "Marketing and growth",
+    ...data.products.filter((p) => p.status === "soon" && p.notifyTopic).map((p) => p.notifyTopic), "Something else"];
+  return `<div class="grid contact-grid">
+  <div class="reveal">
+    <p class="eyebrow">Contact</p>
+    <h2 id="contact-title">Let's talk</h2>
+    <p class="muted">Questions about a project, one of our apps, or working together? Reach us any way you like.</p>
+    <ul class="contact-list">
+      <li><span class="ic">${icon("mail")}</span><div><small>Email</small><a href="mailto:logicbolts@gmail.com">logicbolts@gmail.com</a></div></li>
+      <li><span class="ic">${icon("phone")}</span><div><small>Phone</small><a href="tel:+917251816128">+91 72518 16128</a></div></li>
+      <li><span class="ic">${icon("chat")}</span><div><small>WhatsApp</small><a href="https://wa.me/917251816128" target="_blank" rel="noopener">Message us</a></div></li>
+      <li><span class="ic">${icon("pin")}</span><div><small>Studio</small><span class="v">Chandigarh, India</span></div></li>
+    </ul>
+  </div>
+
+  <form class="form reveal" id="contact-form" action="https://formsubmit.co/ajax/logicbolts@gmail.com" method="post" style="--d:.08s">
+    <input type="hidden" name="_subject" value="New enquiry from logicbolts.si">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <div class="hp" aria-hidden="true"><label for="f-honey">Leave this empty</label><input type="text" id="f-honey" name="_honey" tabindex="-1" autocomplete="off"></div>
+    <div class="form-row">
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required minlength="2"></div>
+      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+    </div>
+    <div class="field">
+      <label for="f-topic">What can we help with?</label>
+      <select id="f-topic" name="topic">
+${topics.map((t) => `        <option>${esc(t)}</option>`).join("\n")}
+      </select>
+    </div>
+    <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" required minlength="10" placeholder="A few lines about your idea, timeline and budget"></textarea></div>
+    <button class="btn" type="submit">Send message ${icon("arrow")}</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+    <p class="form-note">We only use your details to reply to you.</p>
+  </form>
+</div>`;
+}
+
+/* ---------------- fully generated pages ---------------- */
+function pageShell({ title, description, path, crumbs, jsonld = [], body, current }) {
+  const crumbLd = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList",
+    itemListElement: [["Home", "/"], ...crumbs].map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: ORIGIN + p })),
+  };
+  const ld = [crumbLd, ...jsonld].map((o) => `  <script type="application/ld+json">\n${JSON.stringify(o, null, 2)}\n  </script>`).join("\n");
+  const crumbNav = [`<a href="/">Home</a>`, ...crumbs.map(([name, p], i) =>
+    i === crumbs.length - 1 ? `<span aria-current="page">${esc(name)}</span>` : `<a href="${p}">${esc(name)}</a>`)]
+    .join(' <span aria-hidden="true">/</span> ');
+  return `<!DOCTYPE html>
+<!-- Generated by tools/build.mjs from data/*.json. Do not edit by hand. -->
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title}</title>
+  <meta name="description" content="${esc(description)}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="${ORIGIN}${path}">
+  <meta name="theme-color" content="#0a1d55">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LogicBolts">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${ORIGIN}${path}">
+  <meta property="og:image" content="${ORIGIN}/assets/img/og/logicbolts.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@LogicBolts">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try { var t = localStorage.getItem("lb-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
+    })();
+  </script>
+  <script src="/assets/js/site.js" defer></script>
+${ld}
+</head>
+<body class="has-hero">
+${sprite}
+
+${header({ current })}
+
+<main id="main">
+${body.replace("{{CRUMBS}}", `<nav class="crumbs" aria-label="Breadcrumb">${crumbNav}</nav>`)}
+</main>
+
+${footer()}
+
+<a class="to-top" href="#main" aria-label="Back to top">${icon("up")}</a>
+</body>
+</html>
+`;
+}
+
+const ctaBand = (h, p, href = "/contact/", label = "Start a project") => `<section class="section">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2>${h}</h2>
+        <p>${p}</p>
+      </div>
+      <a class="btn" href="${href}">${label} ${icon("arrow")}</a>
+    </div>
+  </div>
+</section>`;
+
+function servicePage(s) {
+  const related = s.related.map((slug) => data.products.find((p) => p.slug === slug)).filter(Boolean);
+  const others = services.filter((x) => x.slug !== s.slug);
+  const body = `<section class="hero hero--page" aria-labelledby="page-title">
+  <div class="wrap">
+    {{CRUMBS}}
+    <p class="eyebrow">${esc(s.name)}</p>
+    <h1 id="page-title">${esc(s.headline)}</h1>
+    <p class="hero-lede">${esc(s.lede)}</p>
+    <div class="hero-ctas" style="margin:28px 0 0">
+      <a class="btn" href="/contact/">Start a project ${icon("arrow")}</a>
+      <a class="btn btn--ghost" href="/work/">See our work</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="offer-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What we offer</p>
+      <h2 id="offer-title">How we can help</h2>
+    </div>
+    <div class="grid services-grid services-grid--3">
+${s.offer.map(([ic, h, p], i) => `      <article class="service reveal"${i % 3 ? ` style="--d:${((i % 3) * 0.06).toFixed(2)}s"` : ""}><div class="service-icon">${icon(ic)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("\n")}
+    </div>
+    <div class="tools reveal">
+      <h3>Tools we use</h3>
+      <ul>${s.tools.map((t) => `<li class="chip">${esc(t)}</li>`).join("")}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">How we work</p>
+      <h2 id="process-title">A clear path from first call to launch</h2>
+    </div>
+    <ol class="process">
+${processList()}
+    </ol>
+  </div>
+</section>
+
+${related.length ? `<section class="section" aria-labelledby="related-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Proof</p>
+      <h2 id="related-title">Built by the same team</h2>
+      <p>Our own apps use exactly the skills on this page.</p>
+    </div>
+    <div class="grid apps-grid apps-grid--hub">
+${related.map((p, i) => productCard(p, i, { layout: "compact" })).join("\n")}
+    </div>
+  </div>
+</section>
+` : ""}
+<section class="section section--alt" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title">Questions, answered</h2>
+    </div>
+    <div class="faq">
+${s.faq.map(([q, a]) => `      <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="more-services-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">More services</p>
+      <h2 id="more-services-title">Everything else we do</h2>
+    </div>
+    <div class="grid services-grid services-grid--3">
+${others.map((o, i) => `      <article class="service reveal"${i ? ` style="--d:${(i * 0.06).toFixed(2)}s"` : ""}><div class="service-icon">${icon(o.icon)}</div><h3><a class="stretched" href="/services/${o.slug}/">${esc(o.name)}</a></h3><p>${esc(o.card)}</p><span class="service-more">Learn more ${icon("arrow")}</span></article>`).join("\n")}
+    </div>
+  </div>
+</section>
+
+${ctaBand("Ready to start?", "Tell us what you're building. We reply within one working day.")}`;
+
+  return pageShell({
+    title: s.title,
+    description: s.description,
+    path: `/services/${s.slug}/`,
+    crumbs: [["Services", "/services/"], [s.name.replace(/&amp;/g, "&"), `/services/${s.slug}/`]],
+    current: "services",
+    jsonld: [
+      {
+        "@context": "https://schema.org", "@type": "Service",
+        name: s.name, serviceType: s.name, description: s.description, url: `${ORIGIN}/services/${s.slug}/`,
+        areaServed: "Worldwide",
+        provider: { "@type": "Organization", name: "LogicBolts", url: ORIGIN + "/",
+          address: { "@type": "PostalAddress", addressLocality: "Chandigarh", addressCountry: "IN" } },
+      },
+      {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        mainEntity: s.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      },
+    ],
+    body,
+  });
+}
+
+const generated = Object.fromEntries(services.map((s) => [`services/${s.slug}/index.html`, () => servicePage(s)]));
+
 /* ---------------- page → regions ---------------- */
 const pages = {
   "index.html": {
@@ -234,6 +486,32 @@ const pages = {
     "home-apps": () => data.products.map((p, i) => productCard(p, i, { home: true })).join("\n"),
     "home-work": () => data.clients.map(clientCard).join("\n"),
     "home-itemlist": () => itemListJsonLd("Apps by LogicBolts"),
+    "home-services": serviceCards,
+    process: processList,
+    testimonials,
+    team: teamGrid,
+    "contact-block": contactBlock,
+    footer,
+  },
+  "services/index.html": {
+    sprite: () => sprite,
+    header: () => header({ current: "services" }),
+    "services-cards": serviceCards,
+    process: processList,
+    footer,
+  },
+  "about/index.html": {
+    sprite: () => sprite,
+    header: () => header({ current: "about" }),
+    process: processList,
+    testimonials,
+    team: teamGrid,
+    footer,
+  },
+  "contact/index.html": {
+    sprite: () => sprite,
+    header: () => header({ current: "contact" }),
+    "contact-block": contactBlock,
     footer,
   },
   "apps/index.html": {
@@ -298,6 +576,17 @@ for (const [file, regions] of Object.entries(pages)) {
   }
 }
 
+/* Fully generated pages (services/<slug>/) */
+for (const [file, render] of Object.entries(generated)) {
+  const path = join(ROOT, file);
+  const out = relativize(render(), file);
+  const before = existsSync(path) ? readFileSync(path, "utf8") : null;
+  if (out !== before) {
+    if (CHECK) stale.push(file);
+    else { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, out); }
+  }
+}
+
 /* SEO checklist for every app landing page */
 const meta = (html, attr, key) => {
   const m = html.match(new RegExp(`<meta[^>]+${attr}="${key}"[^>]*content="([^"]*)"`, "i")) ||
@@ -339,7 +628,7 @@ if (CHECK) {
     console.error("Build check failed:\n  - " + problems.join("\n  - "));
     process.exit(1);
   }
-  console.log(`Build check passed: ${Object.keys(pages).length} pages in sync, app pages meet the SEO checklist.`);
+  console.log(`Build check passed: ${Object.keys(pages).length + Object.keys(generated).length} pages in sync, app pages meet the SEO checklist.`);
 } else {
   if (problems.length) console.warn("Warnings:\n  - " + problems.join("\n  - "));
   execFileSync(process.execPath, [join(ROOT, "tools/sitemap.mjs")], { stdio: "inherit" });

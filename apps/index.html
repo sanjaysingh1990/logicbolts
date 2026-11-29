@@ -120,10 +120,9 @@
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="../apps/" aria-current="page">Our apps</a>
       <a href="../work/">Client work</a>
-      <a href="../#services">Services</a>
-      <a href="../#process">Process</a>
-      <a href="../#team">Team</a>
-      <a class="btn btn--sm" href="../#contact">Start a project</a>
+      <a href="../services/">Services</a>
+      <a href="../about/">About</a>
+      <a class="btn btn--sm" href="../contact/">Start a project</a>
     </nav>
     <div class="header-actions">
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">
@@ -148,8 +147,9 @@
       </div>
     </section>
 
-    <section class="section" aria-label="All apps">
+    <section class="section" aria-labelledby="list-title">
       <div class="wrap">
+        <h2 class="visually-hidden" id="list-title">All apps</h2>
         <!-- build:filters -->
 <div class="filters" role="group" aria-label="Filter apps">
     <button class="filter" type="button" data-filter="all" aria-pressed="true">All apps</button>
@@ -178,7 +178,7 @@
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>Vet-ready health reports in one tap</li>
       </ul>
       <div class="app-card-actions">
-        <a class="btn btn--sm" href="../?topic=Notify%20me%20when%20Pet%20OS%20launches#contact" data-topic="Notify me when Pet OS launches">Notify me at launch</a>
+        <a class="btn btn--sm" href="../contact/?topic=Notify%20me%20when%20Pet%20OS%20launches" data-topic="Notify me when Pet OS launches">Notify me at launch</a>
         <a class="text-link" href="../apps/petos/">Explore Pet OS <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </article>
@@ -238,7 +238,7 @@
         <li><svg aria-hidden="true"><use href="#i-check"/></svg>A parent dashboard that shows real progress</li>
       </ul>
       <div class="app-card-actions">
-        <a class="btn btn--sm" href="../?topic=Notify%20me%20when%20BolBolo%20launches#contact" data-topic="Notify me when BolBolo launches">Notify me at launch</a>
+        <a class="btn btn--sm" href="../contact/?topic=Notify%20me%20when%20BolBolo%20launches" data-topic="Notify me when BolBolo launches">Notify me at launch</a>
         <a class="text-link" href="../apps/bolbolo/">Explore BolBolo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </article>
@@ -289,10 +289,18 @@
         <h2>Company</h2>
         <ul>
           <li><a href="../work/">Client work</a></li>
-          <li><a href="../#services">Services</a></li>
-          <li><a href="../#process">How we work</a></li>
-          <li><a href="../#team">Team</a></li>
-          <li><a href="../#contact">Contact</a></li>
+          <li><a href="../about/">About us</a></li>
+          <li><a href="../about/#process">How we work</a></li>
+          <li><a href="../contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Services">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="../services/mobile-app-development/">Mobile app development</a></li>
+          <li><a href="../services/web-development/">Web development</a></li>
+          <li><a href="../services/ai-features/">AI features &amp; integrations</a></li>
+          <li><a href="../services/digital-marketing/">Digital marketing</a></li>
         </ul>
       </nav>
       <nav aria-label="Support and legal">

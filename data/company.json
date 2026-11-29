@@ -1,0 +1,79 @@
+{
+  "$comment": "Team (illustrated avatars only), testimonials and process steps. Used on the home page and /about/ by tools/build.mjs.",
+  "team": [
+    {
+      "name": "Sanjay",
+      "role": "Full Stack Developer",
+      "years": "9+",
+      "avatar": "/assets/img/team/team-1.webp"
+    },
+    {
+      "name": "Mukesh",
+      "role": "Mobile App Developer",
+      "years": "9+",
+      "avatar": "/assets/img/team/team-2.webp"
+    },
+    {
+      "name": "Manoj",
+      "role": "Senior Backend Developer",
+      "years": "9+",
+      "avatar": "/assets/img/team/team-4.webp"
+    },
+    {
+      "name": "Abhishek",
+      "role": "Backend Developer",
+      "years": "6+",
+      "avatar": "/assets/img/team/team-3.webp"
+    },
+    {
+      "name": "Aushutosh",
+      "role": "Digital Marketing Expert",
+      "years": "6+",
+      "avatar": "/assets/img/team/team-5.webp"
+    }
+  ],
+  "testimonials": [
+    {
+      "text": "It was a great pleasure working with LogicBolts Team. We had a few learning curves during the project but Team heard all of the feedback and get back with the solution. He met my expectation of the quality of work. Recommended for flutter app development. Good work!",
+      "source": "Client on Upwork"
+    },
+    {
+      "text": "It was great working with LogicBolts Team. One of the best developers I've ever hired. Will be using him again in the future.",
+      "source": "Client on Upwork"
+    },
+    {
+      "text": "LogicBolts Team delivered good work on this development project and I enjoyed working with him. His patient and adaptive to design change was top-notch, and his flutter skills were strong. I enjoyed working with Team and will likely have additional jobs for him in the future.",
+      "source": "Client on Upwork"
+    },
+    {
+      "text": "LogicBolts Team was a pleasure to work with. Right from the beginning, he was very thorough and attentive to all our requirements. The deliveries were always punctual and high quality. Would love to work with them again in future. He could improve a little on communicating his availability and promptness in responding to incoming communications. Otherwise highly recommended.",
+      "source": "Client on Upwork"
+    },
+    {
+      "text": "Like LogicBolts Team very much. He is very knowledgable and very cooperative. He understood my requirement well and implemented. He is well diverse to accommodate any change in requirement and work patiently.",
+      "source": "Client on Upwork"
+    }
+  ],
+  "process": [
+    [
+      "Discover",
+      "We learn your goals, users and constraints, and agree on scope."
+    ],
+    [
+      "Design",
+      "Flows and clickable prototypes you can test before we write code."
+    ],
+    [
+      "Build",
+      "Weekly builds on your phone, so you always see real progress."
+    ],
+    [
+      "Launch",
+      "Store listings, review submission and a smooth release."
+    ],
+    [
+      "Grow",
+      "Analytics, updates and marketing to keep users coming back."
+    ]
+  ]
+}
