@@ -266,5 +266,5 @@ Run locally (`python3 -m http.server 8080` from the repo root), plus:
 
 ## 13. Open questions
 All seven earlier questions are answered; see §0. Still to settle:
-1. The BootstrapMade template licence requires its footer credit while any of the template is in use. The credit stays until Phase 3 replaces the template, then it goes.
-2. `docs/` is served publicly by GitHub Pages. Before merging, either delete this plan or move it out of the published tree.
+1. ~~BootstrapMade footer credit~~: removed on request in Phase 1; Phase 3 replaces the template entirely.
+2. `docs/` is served publicly by GitHub Pages. **Agreed: delete this plan before merging to `main`.**
