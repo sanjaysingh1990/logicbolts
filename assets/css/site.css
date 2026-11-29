@@ -438,6 +438,7 @@ p { margin: 0 0 1em; }
 .form-status[data-state="error"] { color: var(--danger-text); }
 .form .btn[disabled] { opacity: .6; cursor: progress; transform: none; }
 .form-note { color: var(--muted); font-size: .85rem; margin: 12px 0 0; }
+.form-status-detail { display: inline-block; margin-top: 6px; color: var(--muted); font-weight: 500; font-size: .9rem; }
 @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; gap: 0; } }
 

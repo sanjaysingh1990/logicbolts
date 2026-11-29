@@ -129,9 +129,18 @@
         form.reset();
         status.dataset.state = "ok";
         status.textContent = "Thanks! Your message is on its way. We usually reply within one working day.";
-      } catch {
+      } catch (err) {
+        // Show FormSubmit's own reason when it gives one (for example, the form still
+        // needs activating from the link emailed to logicbolts@gmail.com).
+        const reason = err && err.message && err.message !== "Request failed" && !/fetch|network/i.test(err.message) ? err.message : "";
         status.dataset.state = "error";
         status.innerHTML = 'Sorry, that didn\'t go through. Please email us at <a href="mailto:logicbolts@gmail.com">logicbolts@gmail.com</a>.';
+        if (reason) {
+          const detail = document.createElement("span");
+          detail.className = "form-status-detail";
+          detail.textContent = reason;
+          status.append(document.createElement("br"), detail);
+        }
       } finally {
         button.disabled = false;
       }
