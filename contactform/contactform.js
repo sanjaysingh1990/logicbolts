@@ -98,16 +98,22 @@ jQuery(document).ready(function($) {
       type: "POST",
       url: action,
       data: str,
+      headers: { "Accept": "application/json" },
+      error: function() {
+        $("#sendmessage").removeClass("show");
+        $("#errormessage").addClass("show").text("Sorry, your message could not be sent. Please email logicbolts@gmail.com.");
+      },
       success: function(msg) {
-        // alert(msg);
-        if (msg == 'OK') {
+        // FormSubmit replies with JSON: { success: "true" | true, message: "..." }
+        var ok = msg == 'OK' || (msg && (msg.success === true || msg.success === "true"));
+        if (ok) {
           $("#sendmessage").addClass("show");
           $("#errormessage").removeClass("show");
           $('.contactForm').find("input, textarea").val("");
         } else {
           $("#sendmessage").removeClass("show");
           $("#errormessage").addClass("show");
-          $('#errormessage').html(msg);
+          $('#errormessage').text((msg && msg.message) || 'Sorry, your message could not be sent. Please email logicbolts@gmail.com.');
         }
 
       }
