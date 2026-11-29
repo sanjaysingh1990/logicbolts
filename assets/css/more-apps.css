@@ -1,0 +1,33 @@
+/* "More apps from LogicBolts" strip, injected into each app's landing page by
+   tools/build.mjs. Self-contained: every rule is scoped to .lb-more so it can't
+   clash with the app page's own stylesheet. */
+.lb-more {
+  --lb-bg: #f3f6fd; --lb-surface: #fff; --lb-text: #0b1533; --lb-muted: #4a5878; --lb-line: #e1e7f2; --lb-link: #0c2e8a;
+  background: var(--lb-bg); color: var(--lb-text); padding: 56px 20px;
+  font: 400 16px/1.55 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  border-top: 1px solid var(--lb-line);
+}
+@media (prefers-color-scheme: dark) {
+  .lb-more { --lb-bg: #0a1230; --lb-surface: #0e1736; --lb-text: #e8edfb; --lb-muted: #9eabcc; --lb-line: #1e2a52; --lb-link: #50d8af; }
+}
+.lb-more *, .lb-more *::before, .lb-more *::after { box-sizing: border-box; }
+.lb-more__wrap { max-width: 1100px; margin: 0 auto; }
+.lb-more h2 { margin: 0 0 20px; font-size: 1.35rem; font-weight: 800; letter-spacing: -.01em; color: var(--lb-text); font-family: inherit; }
+.lb-more h2 a { color: var(--lb-link); text-decoration: none; }
+.lb-more__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.lb-more__card {
+  display: flex; gap: 14px; align-items: flex-start; padding: 16px; border-radius: 16px; min-height: 44px;
+  background: var(--lb-surface); border: 1px solid var(--lb-line); color: var(--lb-muted); text-decoration: none;
+  font-size: .92rem; line-height: 1.45; transition: transform .2s ease, box-shadow .2s ease;
+}
+.lb-more__card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -14px rgba(10, 29, 85, .35); }
+.lb-more__card:focus-visible { outline: 3px solid #50d8af; outline-offset: 3px; }
+.lb-more__card img { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+.lb-more__card strong { color: var(--lb-text); font-size: 1rem; }
+.lb-more__status { font-style: normal; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; padding: 2px 8px; border-radius: 999px; margin-left: 4px; }
+.lb-more__status--live { background: #dcf7ee; color: #0b6148; }
+.lb-more__status--soon { background: #fff1d6; color: #7a4a00; }
+.lb-more__all { margin: 18px 0 0; }
+.lb-more__all a { color: var(--lb-link); font-weight: 700; text-decoration: none; }
+.lb-more__all a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .lb-more__card { transition: none; } }

@@ -412,3 +412,18 @@ site-footer, footer.site-footer {
 }
 
 .updated-badge svg { width: 14px; height: 14px; }
+
+/* Product intro on the support hub (index.html) */
+.app-intro { display: flex; gap: 24px; align-items: flex-start; padding: 28px; margin: 8px 0 48px; border-radius: calc(var(--radius) + 6px); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.app-intro__icon { width: 88px; height: 88px; border-radius: 22px; flex: none; }
+.app-intro h1 { margin-top: 4px; }
+.app-intro__features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin: 0 0 22px; padding: 0; list-style: none; }
+.app-intro__features li { padding-left: 26px; position: relative; color: var(--text); }
+.app-intro__features li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 800; }
+.app-intro__store { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
+.app-intro__store:hover { background: var(--accent-strong); }
+.support-title { font-size: 1.6rem; margin: 6px 0 8px; }
+@media (max-width: 640px) {
+  .app-intro { flex-direction: column; padding: 22px; }
+  .app-intro__features { grid-template-columns: 1fr; }
+}

@@ -3,16 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PennyTrailTracker Support</title>
-<meta name="description" content="PennyTrailTracker support centre: getting started, FAQ, feedback, changelog, privacy policy and terms for the PennyTrailTracker expense tracker app by LogicBolts.">
+<title>PennyTrailTracker: AI Expense Tracker &amp; Budget App</title>
+<meta name="description" content="PennyTrailTracker is an expense tracker that reads receipts and bank SMS with AI. Budgets, goals, loans and multi-currency accounts. Guides, FAQ and support.">
 <link rel="canonical" href="https://www.logicbolts.si/apps/pennytrailtracker/">
+<meta name="theme-color" content="#4f5fe0">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PennyTrailTracker",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Android",
+  "description": "Expense tracker with an AI receipt and SMS scanner, multi-currency accounts, budgets, savings goals, loans and bills.",
+  "url": "https://www.logicbolts.si/apps/pennytrailtracker/",
+  "image": "https://www.logicbolts.si/apps/pennytrailtracker/assets/icon.png",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.app.pennytrail.moneytracking",
+  "publisher": {
+    "@type": "Organization",
+    "name": "LogicBolts",
+    "url": "https://www.logicbolts.si/"
+  }
+}
+</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LogicBolts">
-<meta property="og:title" content="PennyTrailTracker Support">
+<meta property="og:title" content="PennyTrailTracker: AI Expense Tracker &amp; Budget App">
 <meta property="og:description" content="Guides, answers, policies and release notes for the PennyTrailTracker expense tracker.">
 <meta property="og:url" content="https://www.logicbolts.si/apps/pennytrailtracker/">
-<meta property="og:image" content="https://www.logicbolts.si/apps/pennytrailtracker/assets/icon.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://www.logicbolts.si/apps/pennytrailtracker/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -26,8 +46,24 @@
 </header>
 
 <main>
+  <section class="app-intro" aria-labelledby="app-title">
+    <img class="app-intro__icon" src="assets/icon.png" alt="PennyTrailTracker app icon" width="88" height="88">
+    <div>
+      <span class="eyebrow">Expense tracker · Android</span>
+      <h1 id="app-title">Track every expense without the typing</h1>
+      <p class="page-subtitle">Snap a receipt or paste a bank SMS and PennyTrailTracker's AI fills in the merchant, amount, category and date. It even works offline with an on-device model.</p>
+      <ul class="app-intro__features">
+        <li>AI receipt and SMS scanning</li>
+        <li>Multi-currency accounts and net worth</li>
+        <li>Budgets with live progress</li>
+        <li>Savings goals, loans and bills</li>
+      </ul>
+      <a class="app-intro__store" href="https://play.google.com/store/apps/details?id=com.app.pennytrail.moneytracking" target="_blank" rel="noopener">Get it on Google Play</a>
+    </div>
+  </section>
+
   <span class="eyebrow">Support Center</span>
-  <h1>Everything about PennyTrailTracker, in one place</h1>
+  <h2 class="support-title">Everything about PennyTrailTracker, in one place</h2>
   <p class="page-subtitle">Guides, answers, policies, and release notes — kept up to date here so you don't have to wait for an app update to see the latest info.</p>
 
   <div class="toc">
@@ -62,6 +98,29 @@
   </div>
 </main>
 
+<!-- build:more-apps -->
+<link rel="stylesheet" href="/assets/css/more-apps.css">
+<section class="lb-more" aria-labelledby="lb-more-title">
+  <div class="lb-more__wrap">
+    <h2 id="lb-more-title">More apps from <a href="/">LogicBolts</a></h2>
+    <div class="lb-more__grid">
+      <a class="lb-more__card" href="/apps/petos/">
+        <img src="/assets/img/apps/petos-icon.webp" alt="" width="48" height="48" loading="lazy">
+        <span><strong>Pet OS</strong> <em class="lb-more__status lb-more__status--soon">Coming soon</em><br>Senior pet care, simplified.</span>
+      </a>
+      <a class="lb-more__card" href="/apps/classmate/">
+        <img src="/assets/img/apps/classmate-icon.webp" alt="" width="48" height="48" loading="lazy">
+        <span><strong>ClassMate+</strong> <em class="lb-more__status lb-more__status--live">Live</em><br>A free student planner for homework, exams, classes and study streaks.</span>
+      </a>
+      <a class="lb-more__card" href="/apps/bolbolo/">
+        <img src="/assets/img/apps/bolbolo-icon.webp" alt="" width="48" height="48" loading="lazy">
+        <span><strong>BolBolo</strong> <em class="lb-more__status lb-more__status--soon">Coming soon</em><br>Spoken English adventures for kids.</span>
+      </a>
+    </div>
+    <p class="lb-more__all"><a href="/apps/">See all LogicBolts apps →</a></p>
+  </div>
+</section>
+<!-- /build:more-apps -->
 <footer class="site-footer">
   <div class="site-footer__inner">
     <span>© <span id="year"></span> PennyTrailTracker</span>

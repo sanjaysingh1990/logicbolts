@@ -138,10 +138,31 @@
     });
   }
 
-  /* "Notify me" links pre-select the form topic */
+  /* "Notify me" links pre-select the form topic, on this page (data-topic)
+     or arriving from another page (/?topic=…#contact) */
   const topic = $("#f-topic");
-  $$("[data-topic]").forEach((a) => a.addEventListener("click", () => {
-    if (topic) topic.value = a.dataset.topic;
+  const setTopic = (value) => {
+    if (topic && value && [...topic.options].some((o) => o.value === value)) topic.value = value;
+  };
+  setTopic(new URLSearchParams(location.search).get("topic"));
+  $$("[data-topic]").forEach((a) => a.addEventListener("click", () => setTopic(a.dataset.topic)));
+
+  /* App filters on /apps/ */
+  const filterBtns = $$("[data-filter]");
+  const filterCards = $$(".apps-grid--hub .app-card");
+  const empty = $(".filter-empty");
+  filterBtns.forEach((btn) => btn.addEventListener("click", () => {
+    const [kind, value] = btn.dataset.filter.split(":");
+    filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    let shown = 0;
+    filterCards.forEach((card) => {
+      const match = kind === "all" ||
+        (kind === "status" && card.dataset.status === value) ||
+        (kind === "cat" && card.dataset.categories.split(" ").includes(value));
+      card.hidden = !match;
+      if (match) { shown++; card.classList.add("is-in"); }
+    });
+    if (empty) empty.hidden = shown > 0;
   }));
 
   /* Footer year */

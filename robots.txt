@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /docs/
+Disallow: /apps/_template/
+Disallow: /tools/
 
 Sitemap: https://www.logicbolts.si/sitemap.xml

@@ -1,0 +1,133 @@
+{
+  "$comment": "Single source of truth for apps and client work. Edit this file, then run `node tools/build.mjs`. Products render in this order. status: live | soon. A product with 2+ shots renders as a wide feature card on the home page.",
+  "products": [
+    {
+      "slug": "petos",
+      "name": "Pet OS",
+      "status": "soon",
+      "color": "#148f77",
+      "categories": ["Health"],
+      "chips": ["Pet health", "iPhone · iPad · Android"],
+      "summary": "Senior pet care, simplified. Medications, meals, weight, mobility, symptoms, vaccines and vet visits in one place, shared with the whole family.",
+      "features": [
+        "Medication reminders and daily care checklists",
+        "An AI assistant that knows your pet's records",
+        "Vet-ready health reports in one tap"
+      ],
+      "icon": "/assets/img/apps/petos-icon.webp",
+      "shots": ["/assets/img/apps/petos-phone-home-dashboard.webp", "/assets/img/apps/petos-phone-medications.webp"],
+      "url": "/apps/petos/",
+      "linkLabel": "Explore Pet OS",
+      "notifyTopic": "Notify me when Pet OS launches",
+      "appStore": null,
+      "playStore": null
+    },
+    {
+      "slug": "classmate",
+      "name": "ClassMate+",
+      "status": "live",
+      "color": "#1aa3d6",
+      "categories": ["Education"],
+      "chips": ["Education"],
+      "summary": "A free student planner for homework, exams, classes and study streaks. It works offline, keeps your data private, and can back up to Google Drive.",
+      "features": [
+        "Homework and exam tracking with reminders",
+        "Timetable, calendar and streaks"
+      ],
+      "icon": "/assets/img/apps/classmate-icon.webp",
+      "shots": [],
+      "url": "/apps/classmate/",
+      "linkLabel": "Learn more",
+      "appStore": "https://apps.apple.com/app/id6808655206",
+      "playStore": "https://play.google.com/store/apps/details?id=com.edu.studytracker"
+    },
+    {
+      "slug": "pennytrailtracker",
+      "name": "PennyTrailTracker",
+      "status": "live",
+      "color": "#2dc899",
+      "categories": ["Finance"],
+      "chips": ["Finance"],
+      "summary": "An expense tracker that does the typing for you. Snap a receipt or paste a bank SMS and AI fills in the merchant, amount, category and date, even offline.",
+      "features": [
+        "Multi-currency accounts and net worth",
+        "Budgets, savings goals, loans and bills"
+      ],
+      "icon": "/assets/img/apps/pennytrail-icon.webp",
+      "shots": [],
+      "url": "/apps/pennytrailtracker/",
+      "linkLabel": "Learn more",
+      "appStore": null,
+      "playStore": "https://play.google.com/store/apps/details?id=com.app.pennytrail.moneytracking"
+    },
+    {
+      "slug": "bolbolo",
+      "name": "BolBolo",
+      "status": "soon",
+      "color": "#ff6b35",
+      "categories": ["Education", "Kids"],
+      "chips": ["Kids · Ages 2.5–9", "iPhone · iPad · Android"],
+      "summary": "Spoken English adventures for kids. Children explore worlds, play, sing, read stories and practise speaking with Bolo the parrot. No ads, built for Indian families.",
+      "features": [
+        "AI speaking practice with friendly phonics feedback",
+        "Games, songs and stories across adventure worlds",
+        "A parent dashboard that shows real progress"
+      ],
+      "icon": "/assets/img/apps/bolbolo-icon.webp",
+      "shots": ["/assets/img/apps/bolbolo-speaking.webp", "/assets/img/apps/bolbolo-map.webp"],
+      "url": "/apps/bolbolo/",
+      "linkLabel": "Explore BolBolo",
+      "notifyTopic": "Notify me when BolBolo launches",
+      "appStore": null,
+      "playStore": null
+    }
+  ],
+  "clients": [
+    {
+      "name": "Boost App Malaysia",
+      "chips": ["Fintech", "Malaysia", "iOS · Android"],
+      "summary": "E-wallet super-app for payments, bills, prepaid top-ups and scan-to-pay.",
+      "image": "/assets/img/work/boost.webp",
+      "imageAlt": "Boost App Malaysia screens: bills, prepaid top-up and scan to pay",
+      "playStore": "https://play.google.com/store/apps/details?id=my.com.myboost",
+      "appStore": "https://apps.apple.com/my/app/boost-app-malaysia/id1235987570"
+    },
+    {
+      "name": "Hungry Hub",
+      "chips": ["Food & dining", "Thailand", "iOS · Android"],
+      "summary": "Restaurant booking app with dining offers and deals.",
+      "image": "/assets/img/work/hungry-hub.webp",
+      "imageAlt": "Hungry Hub dining offer app screens",
+      "playStore": "https://play.google.com/store/apps/details?id=com.hb.hungryhub",
+      "appStore": "https://apps.apple.com/in/app/hungry-hub-dining-offer-app/id879303325"
+    },
+    {
+      "name": "Friendspire",
+      "chips": ["Social", "iOS"],
+      "summary": "Recommendations for movies, TV and books from friends you trust.",
+      "image": "/assets/img/work/friendspire.webp",
+      "imageAlt": "Friendspire app screens for movies, TV and books",
+      "playStore": null,
+      "appStore": "https://apps.apple.com/in/app/friendspire/id1435691931"
+    },
+    {
+      "name": "MYKiDDO",
+      "chips": ["Childcare", "Canada", "Android"],
+      "summary": "Daycare and childcare app connecting parents and educators.",
+      "image": "/assets/img/work/mykiddo.webp",
+      "imageAlt": "MYKiDDO daycare and childcare app screens",
+      "playStore": "https://play.google.com/store/apps/details?id=ca.mykiddo",
+      "appStore": null
+    },
+    {
+      "name": "Sikh Diary",
+      "nameExtra": "<span lang=\"pa\">ਸਿੱਖ ਡਾਇਰੀ</span>",
+      "chips": ["Lifestyle", "India", "Android"],
+      "summary": "A daily companion app for the Sikh community.",
+      "image": "/assets/img/work/sikh-diary.webp",
+      "imageAlt": "Sikh Diary app screens",
+      "playStore": "https://play.google.com/store/apps/details?id=com.init.sikhdiary",
+      "appStore": null
+    }
+  ]
+}
