@@ -1,0 +1,99 @@
+{
+  "$comment": "Content for /ai-development/ and the home page teaser. Edit freely, then run `node tools/build.mjs`. Tool and model names are descriptive only; LogicBolts is not affiliated with Anthropic, OpenAI or Google.",
+  "title": "AI-Powered App Development: How We Build | LogicBolts",
+  "description": "How LogicBolts uses AI agents (Claude Code, OpenAI Codex and Google Antigravity) with different AI models from design to development, testing and deployment.",
+  "headline": "How we build with AI, from first sketch to store release",
+  "lede": "We use AI coding agents across the whole product lifecycle: Claude Code, OpenAI Codex and Google Antigravity, each paired with the AI model that suits the job. Our engineers stay in charge: every plan, change and release is reviewed by a person before it ships.",
+  "tools": [
+    {
+      "name": "Claude Code",
+      "maker": "Anthropic",
+      "icon": "terminal",
+      "models": "Claude Opus · Claude Sonnet · Claude Haiku",
+      "summary": "An agentic coding tool that works in our terminal, editor and desktop. It reads the whole codebase, plans changes, edits many files at once, runs builds and tests, and checks the result in a real browser or simulator.",
+      "uses": ["Planning and architecture", "Multi-file features and refactors", "Running tests and fixing failures", "Code review before every merge"]
+    },
+    {
+      "name": "OpenAI Codex",
+      "maker": "OpenAI",
+      "icon": "cloud",
+      "models": "OpenAI GPT and Codex models",
+      "summary": "A coding agent that runs in the terminal and in the cloud. We hand it well-scoped tasks to work on in parallel, each in its own sandbox, and review its pull requests like any teammate's.",
+      "uses": ["Parallel background tasks", "Well-scoped tickets and bug fixes", "Test coverage for existing code", "A second-opinion code review"]
+    },
+    {
+      "name": "Google Antigravity",
+      "maker": "Google",
+      "icon": "layers",
+      "models": "Google Gemini models",
+      "summary": "An agent-first development environment where agents work across the editor, terminal and browser. Its multimodal models are strong at turning designs and screenshots into working UI.",
+      "uses": ["Designs and screenshots to UI", "Rapid prototypes", "Browser-based checks of web flows", "Exploring unfamiliar code"]
+    }
+  ],
+  "models": [
+    ["Architecture, tricky bugs, security reviews", "The most capable reasoning models", "Claude Opus, top GPT and Gemini Pro models"],
+    ["Everyday feature work and refactors", "Balanced models: fast and strong", "Claude Sonnet, Codex models, Gemini Pro"],
+    ["Quick edits, tests, docs and release notes", "Fast, low-cost models", "Claude Haiku, Gemini Flash, smaller GPT models"],
+    ["Screens, mock-ups and visual checks", "Multimodal models that understand images", "Gemini, Claude and GPT vision models"]
+  ],
+  "stages": [
+    {
+      "name": "Discover and plan",
+      "icon": "search",
+      "ai": "Agents read the brief, existing code and store listings, draft user stories, flag risks and propose an architecture and a task list.",
+      "human": "We agree on scope with you, challenge the plan and decide what to build first.",
+      "output": "A written plan with milestones"
+    },
+    {
+      "name": "Design",
+      "icon": "pen",
+      "ai": "Agents turn sketches into clickable prototypes, draft UX copy, generate design tokens and check colour contrast and accessibility.",
+      "human": "Our designers set the direction, refine the screens and test them with you before code is written.",
+      "output": "Prototypes you can try on your phone"
+    },
+    {
+      "name": "Build features",
+      "icon": "code",
+      "ai": "Claude Code takes on multi-file features, Codex works through parallel tickets in the cloud, and Antigravity turns approved designs into UI. Each change happens on its own branch.",
+      "human": "Engineers break work into small tasks, pick the right agent and model for each, and pair with the agents on the hard parts.",
+      "output": "Weekly builds on your device"
+    },
+    {
+      "name": "Test",
+      "icon": "flask",
+      "ai": "Agents write unit, widget and integration tests, run them, fix failures, and drive the app in a browser or simulator to check real user flows on different screen sizes.",
+      "human": "We decide what must be tested, review the tests themselves and do hands-on testing on real devices.",
+      "output": "Automated tests that run on every change"
+    },
+    {
+      "name": "Review and secure",
+      "icon": "shield",
+      "ai": "A second agent, often running a model from a different provider, reviews every change for bugs, security issues and missed edge cases.",
+      "human": "A senior engineer approves every pull request. Nothing merges on an AI's say-so.",
+      "output": "Reviewed, approved code"
+    },
+    {
+      "name": "Deploy and monitor",
+      "icon": "rocket",
+      "ai": "Agents run release builds, fix build errors, draft release notes and store listing text, and help investigate crash reports after launch.",
+      "human": "We sign builds, submit to the App Store and Google Play, approve releases and watch the rollout.",
+      "output": "A smooth release and fast fixes"
+    }
+  ],
+  "guardrails": [
+    ["People approve every change", "AI drafts and checks; engineers decide. Every merge and every release is approved by a person."],
+    ["Tests before trust", "Changes must pass automated tests and a review before they reach your users."],
+    ["Your code stays private", "We use AI tools under business settings and never paste passwords, keys or your customers' personal data into prompts."],
+    ["Right tool, right model", "We match each task to the agent and model that does it best, and cross-check important work with a second model."]
+  ],
+  "proof": {
+    "heading": "This website was built this way",
+    "text": "The site you're reading was planned, designed, built, tested and deployed with Claude Code: from the SEO audit and design system to accessibility checks, link checks and the final release, with every step reviewed before it went live."
+  },
+  "faq": [
+    ["Does using AI make my app lower quality?", "No. AI speeds up the routine work so our engineers can spend more time on design, architecture and testing. Every change is still tested and reviewed by a person before it ships."],
+    ["Will AI replace the developers on my project?", "No. You work with the same senior team throughout. AI agents are tools our engineers direct and check, not a replacement for them."],
+    ["Is my code or data used to train AI models?", "We use AI tools with business settings intended for client work, and we never put passwords, API keys or your customers' personal data into prompts. Ask us about the specific settings for your project."],
+    ["Why use several AI tools and models?", "Each tool and model has different strengths. Using the right one for each job, and having a second model review important changes, gives better results than relying on one."]
+  ]
+}

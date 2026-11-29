@@ -25,6 +25,7 @@ const CHECK = process.argv.includes("--check");
 const data = JSON.parse(readFileSync(join(ROOT, "data/projects.json"), "utf8"));
 const { services } = JSON.parse(readFileSync(join(ROOT, "data/services.json"), "utf8"));
 const company = JSON.parse(readFileSync(join(ROOT, "data/company.json"), "utf8"));
+const ai = JSON.parse(readFileSync(join(ROOT, "data/ai-workflow.json"), "utf8"));
 const sprite = readFileSync(join(ROOT, "tools/partials/sprite.html"), "utf8").trim();
 
 /* ---------------- helpers ---------------- */
@@ -39,6 +40,7 @@ function header({ home = false, current = "" } = {}) {
     ["apps", "Our apps", home ? "#apps" : "/apps/"],
     ["work", "Client work", home ? "#work" : "/work/"],
     ["services", "Services", home ? "#services" : "/services/"],
+    ["ai", "How we build", "/ai-development/"],
     ["about", "About", "/about/"],
   ];
   const links = items
@@ -97,6 +99,7 @@ ${apps}
           <li><a href="/work/">Client work</a></li>
           <li><a href="/about/">About us</a></li>
           <li><a href="/about/#process">How we work</a></li>
+          <li><a href="/ai-development/">How we build with AI</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </nav>
@@ -476,7 +479,166 @@ ${ctaBand("Ready to start?", "Tell us what you're building. We reply within one 
   });
 }
 
+/* ---------------- AI workflow ---------------- */
+function aiToolCards() {
+  return ai.tools.map((t, i) => `<article class="tool-card reveal"${i ? ` style="--d:${(i * 0.06).toFixed(2)}s"` : ""}>
+    <div class="tool-card__head">
+      <span class="service-icon">${icon(t.icon)}</span>
+      <div><h3>${esc(t.name)}</h3><p class="tool-card__maker">by ${esc(t.maker)}</p></div>
+    </div>
+    <p class="tool-card__models">${icon("ai")}${esc(t.models)}</p>
+    <p>${esc(t.summary)}</p>
+    <ul>${t.uses.map((u) => `<li>${icon("check")}${esc(u)}</li>`).join("")}</ul>
+  </article>`).join("\n");
+}
+
+function aiTeaser() {
+  const chips = ai.stages.map((st) => `<li>${icon(st.icon)}${esc(st.name)}</li>`).join("");
+  return `<div class="ai-teaser reveal">
+  <div class="ai-teaser__text">
+    <p class="eyebrow">How we build</p>
+    <h2 id="ai-teaser-title">AI-powered from design to deployment</h2>
+    <p>We pair AI coding agents (${ai.tools.map((t) => esc(t.name)).join(", ").replace(/, ([^,]*)$/, " and $1")}) with the right AI model for each job, and our engineers review every change.</p>
+    <ul class="ai-teaser__stages">${chips}</ul>
+    <a class="btn" href="/ai-development/">See our AI workflow ${icon("arrow")}</a>
+  </div>
+  <div class="ai-teaser__tools" aria-hidden="true">
+    ${ai.tools.map((t) => `<div class="ai-chip"><span class="service-icon">${icon(t.icon)}</span><span><strong>${esc(t.name)}</strong><small>${esc(t.models)}</small></span></div>`).join("\n    ")}
+  </div>
+</div>`;
+}
+
+function aiPage() {
+  const stages = ai.stages.map((st, i) => `<li class="stage reveal">
+      <div class="stage__marker"><span class="stage__num">${String(i + 1).padStart(2, "0")}</span><span class="service-icon">${icon(st.icon)}</span></div>
+      <div class="stage__body">
+        <h3>${esc(st.name)}</h3>
+        <div class="stage__cols">
+          <div class="stage__col stage__col--ai"><h4>${icon("ai")}AI agents</h4><p>${esc(st.ai)}</p></div>
+          <div class="stage__col stage__col--human"><h4>${icon("user")}Our engineers</h4><p>${esc(st.human)}</p></div>
+        </div>
+        <p class="stage__output">${icon("check")}<span><strong>You get:</strong> ${esc(st.output)}</span></p>
+      </div>
+    </li>`).join("\n    ");
+  const rows = ai.models.map(([task, kind, ex]) => `<tr><th scope="row">${esc(task)}</th><td>${esc(kind)}</td><td>${esc(ex)}</td></tr>`).join("\n          ");
+  const body = `<section class="hero hero--page" aria-labelledby="page-title">
+  <div class="wrap">
+    {{CRUMBS}}
+    <p class="eyebrow">How we build</p>
+    <h1 id="page-title">${esc(ai.headline)}</h1>
+    <p class="hero-lede">${esc(ai.lede)}</p>
+    <ul class="hero-pills">${ai.tools.map((t) => `<li>${icon(t.icon)}${esc(t.name)}</li>`).join("")}<li>${icon("user")}Human review</li></ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="tools-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Our AI toolkit</p>
+      <h2 id="tools-title">Three agents, each with a job</h2>
+      <p>We don't bet on a single AI. Each agent has strengths, so we use them side by side.</p>
+    </div>
+    <div class="grid tools-grid">
+${aiToolCards()}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="models-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Different models for different jobs</p>
+      <h2 id="models-title">The right model for every task</h2>
+      <p>Bigger isn't always better. We pick models by how hard the task is, how fast it needs to be, and whether it involves images.</p>
+    </div>
+    <div class="model-table reveal">
+      <table>
+        <thead><tr><th scope="col">Task</th><th scope="col">Kind of model</th><th scope="col">Examples</th></tr></thead>
+        <tbody>
+          ${rows}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="stages-title">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">End to end</p>
+      <h2 id="stages-title">From design to deployment, step by step</h2>
+      <p>What the AI agents do at each stage, what our engineers do, and what you get.</p>
+    </div>
+    <ol class="stages">
+    ${stages}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="guard-title">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">Guardrails</p>
+      <h2 id="guard-title">Fast, but never careless</h2>
+    </div>
+    <div class="grid services-grid">
+${ai.guardrails.map(([h, p], i) => `      <article class="service reveal"${i ? ` style="--d:${(i * 0.06).toFixed(2)}s"` : ""}><div class="service-icon">${icon("shield")}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("\n")}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="proof-title">
+  <div class="wrap">
+    <div class="proof-band reveal">
+      <span class="service-icon">${icon("rocket")}</span>
+      <div>
+        <h2 id="proof-title">${esc(ai.proof.heading)}</h2>
+        <p>${esc(ai.proof.text)}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head section-head--center reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title">Questions about AI in our work</h2>
+    </div>
+    <div class="faq">
+${ai.faq.map(([q, a]) => `      <details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}
+    </div>
+    <p class="fine-print">Claude Code is a product of Anthropic, Codex of OpenAI and Antigravity of Google. Named for description only; LogicBolts is not affiliated with these companies.</p>
+  </div>
+</section>
+
+${ctaBand("Want an AI-powered team on your app?", "Tell us what you're building. We reply within one working day.")}`;
+
+  return pageShell({
+    title: ai.title,
+    description: ai.description,
+    path: "/ai-development/",
+    crumbs: [["How we build", "/ai-development/"]],
+    current: "ai",
+    jsonld: [
+      {
+        "@context": "https://schema.org", "@type": "HowTo",
+        name: "How LogicBolts builds apps with AI",
+        description: ai.description,
+        tool: ai.tools.map((t) => ({ "@type": "HowToTool", name: t.name })),
+        step: ai.stages.map((st, i) => ({ "@type": "HowToStep", position: i + 1, name: st.name, text: `${st.ai} ${st.human}` })),
+      },
+      {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        mainEntity: ai.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      },
+    ],
+    body,
+  });
+}
+
 const generated = Object.fromEntries(services.map((s) => [`services/${s.slug}/index.html`, () => servicePage(s)]));
+generated["ai-development/index.html"] = aiPage;
 
 /* ---------------- page → regions ---------------- */
 const pages = {
@@ -491,6 +653,7 @@ const pages = {
     testimonials,
     team: teamGrid,
     "contact-block": contactBlock,
+    "ai-teaser": aiTeaser,
     footer,
   },
   "services/index.html": {
