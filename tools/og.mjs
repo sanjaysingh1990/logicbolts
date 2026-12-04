@@ -1,6 +1,7 @@
 // Renders 1200×630 Open Graph share images with headless Chrome (macOS).
 //   node tools/og.mjs
 // Edit the CARDS list to add an app. Output is JPEG via `sips`.
+//   node tools/og.mjs kalmdew   renders only cards whose output path contains "kalmdew"
 import { writeFileSync, mkdtempSync, rmSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
@@ -39,7 +40,15 @@ const CARDS = [
     sub: "Games, stories, songs and speaking practice with Bolo the parrot · No ads",
     shots: ["assets/img/apps/bolbolo-speaking.webp", "assets/img/apps/bolbolo-map.webp"], icons: [],
   },
+  {
+    out: "apps/kalmdew/assets/og-image.jpg",
+    bg: "linear-gradient(150deg,#0f3b5c 0%,#0b2440 58%,#07162b 100%)", accent: "#7fe3ef",
+    icon: "apps/kalmdew/assets/icon-512.png", eyebrow: "Coming soon · iPhone & Android", title: "Kalmdew<br><span>A calm, private mood check-in</span>",
+    sub: "Mood journal · Water · Breathing &amp; meditation · Encrypted on your phone",
+    shots: [], icons: [],
+  },
 ];
+const only = process.argv[2];
 
 const html = (c) => `<!doctype html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}
@@ -73,7 +82,7 @@ ${c.shots.length ? `<div class="shots">${c.shots.map((s) => `<img src="${f(s)}">
 if (!existsSync(CHROME)) { console.error("Google Chrome not found at " + CHROME); process.exit(1); }
 const tmp = mkdtempSync(join(tmpdir(), "lb-og-"));
 try {
-  for (const c of CARDS) {
+  for (const c of CARDS.filter((c) => !only || c.out.includes(only))) {
     const page = join(tmp, "card.html"), png = join(tmp, "card.png");
     writeFileSync(page, html(c));
     execFileSync(CHROME, ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",

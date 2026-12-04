@@ -117,6 +117,7 @@ ${services.map((s) => `          <li><a href="/services/${s.slug}/">${esc(s.name
           <li><a href="/apps/pennytrailtracker/faq.html">PennyTrailTracker FAQ</a></li>
           <li><a href="/apps/petos/legal.html">Pet OS legal</a></li>
           <li><a href="/apps/bolbolo/privacy.html">BolBolo privacy</a></li>
+          <li><a href="/apps/kalmdew/support.html">Kalmdew support</a></li>
           <li><a href="/privacy_policy.html">Privacy policy</a></li>
         </ul>
       </nav>
@@ -704,6 +705,17 @@ const appRegions = (slug) => ({
   footer,
 });
 for (const p of data.products) pages[`apps/${p.slug}/index.html`] = appRegions(p.slug);
+// Other pages in an app folder (privacy, terms, support) that opt in with a
+// <!-- build:header --> region get the shared sprite, header and footer too.
+for (const p of data.products) {
+  const dir = join(ROOT, "apps", p.slug);
+  if (!existsSync(dir)) continue;
+  for (const f of readdirSync(dir)) {
+    if (!f.endsWith(".html") || f === "index.html") continue;
+    if (!readFileSync(join(dir, f), "utf8").includes("<!-- build:header -->")) continue;
+    pages[`apps/${p.slug}/${f}`] = { sprite: () => sprite, header: () => header({ current: "apps" }), footer };
+  }
+}
 pages["apps/_template/index.html"] = appRegions(null);
 
 /* Templates write site paths as "/assets/…", "/apps/…". Pages must not depend on

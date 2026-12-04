@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalmdew: private mood tracker &amp; daily check-in | LogicBolts</title>
+  <meta name="description" content="Kalmdew is a calm mood tracker and journal. Log how you feel, drink water, breathe and meditate. Your entries stay encrypted on your phone. Not a medical app.">
+  <link rel="canonical" href="https://www.logicbolts.si/apps/kalmdew/">
+  <meta name="theme-color" content="#0a1d55">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LogicBolts">
+  <meta property="og:title" content="Kalmdew: a calm, private mood tracker">
+  <meta property="og:description" content="Check in with your mood, water and sleep in a minute a day. Breathe, meditate and journal. Everything stays encrypted on your phone.">
+  <meta property="og:url" content="https://www.logicbolts.si/apps/kalmdew/">
+  <meta property="og:image" content="https://www.logicbolts.si/apps/kalmdew/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="../../assets/css/site.css?v=bfc487f1a0">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try { var t = localStorage.getItem("lb-theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
+    })();
+  </script>
+  <script src="../../assets/js/site.js?v=1630137a12" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Kalmdew",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "iOS, Android",
+    "description": "A calm daily check-in for your mood, water and sleep, with breathing, flowing meditations and an encrypted private journal. A self-care tool, not a medical device.",
+    "url": "https://www.logicbolts.si/apps/kalmdew/",
+    "image": "https://www.logicbolts.si/apps/kalmdew/assets/icon-512.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "publisher": { "@type": "Organization", "name": "LogicBolts", "url": "https://www.logicbolts.si/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Is Kalmdew a medical or mental health treatment app?", "acceptedAnswer": { "@type": "Answer", "text": "No. Kalmdew helps you notice and record how you feel. It does not diagnose, treat, cure or prevent any illness or condition, and it is not a substitute for a doctor, therapist or other qualified professional." } },
+      { "@type": "Question", "name": "What should I do in an emergency?", "acceptedAnswer": { "@type": "Answer", "text": "Don't use Kalmdew. Call your local emergency number (112 in India, 911 in the US) or go to the nearest hospital. In India you can also call Tele-MANAS on 14416, and in the US or Canada call or text 988." } },
+      { "@type": "Question", "name": "Who can read my journal?", "acceptedAnswer": { "@type": "Answer", "text": "Only you. Check-ins, notes and voice recordings are stored in an encrypted vault on your phone. We have no account system and no server copy of your journal." } },
+      { "@type": "Question", "name": "Does Kalmdew use AI?", "acceptedAnswer": { "@type": "Answer", "text": "Optionally. The reflection and coach features can use Google's Gemini through Firebase, or run on your device. You can switch cloud AI off in Settings. AI replies can be wrong and are never medical advice." } },
+      { "@type": "Question", "name": "When will Kalmdew be available?", "acceptedAnswer": { "@type": "Answer", "text": "Kalmdew is coming soon to the App Store and Google Play. Tap Notify me at launch and we'll email you when it's out." } }
+    ]
+  }
+  </script>
+</head>
+<body class="has-hero" style="--app:#1fb6c9">
+  <!-- build:sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lb-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c2e8a"/><stop offset="1" stop-color="#2dc899"/></linearGradient>
+  </defs>
+  <symbol id="i-bolt" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="url(#lb-grad)"/><path d="M22.5 6 11 22.2h7.6L16.8 34 29 17.4h-7.8L22.5 6Z" fill="#fff"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".15"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9ZM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="#34a853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1Z"/><path fill="#fbbc04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1 .6 1 1.6 0 2.2l-3.8 2.2Z"/><path fill="#ea4335" d="M16.7 15.3 13.4 12l-9.8 9.7c.4.2.9.2 1.4-.1l11.7-6.3Z"/><path fill="#4285f4" d="M16.7 8.7 5 2.4c-.5-.3-1-.3-1.4-.1l9.8 9.7 3.3-3.3Z"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 18h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 8.5h19M9 13l-2 2 2 2M15 13l2 2-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M10 3.5 11.6 8a3 3 0 0 0 1.9 1.9L18 11.5l-4.5 1.6a3 3 0 0 0-1.9 1.9L10 19.5 8.4 15a3 3 0 0 0-1.9-1.9L2 11.5l4.5-1.6A3 3 0 0 0 8.4 8L10 3.5ZM18.5 2.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-growth" viewBox="0 0 24 24"><path d="M3 20h18M5 16l5-5 3.5 3.5L20 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 8h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 5.2 5.2l1.4-2.1 4.2 1.6V17a2.5 2.5 0 0 1-2.7 2.5A15.5 15.5 0 0 1 2.5 6.2 2.5 2.5 0 0 1 5 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.5c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6.5.9 1.6 2 2.6 2.4.3.1.5.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.4.4 0 .5-.2 1.2-.7 1.5-.6.4-1.6.7-3.5-.1-2.4-1-3.9-3.4-4-3.6-.1-.2-1-1.4-1-2.6 0-.9.3-1.4.6-1.9Z" fill="currentColor"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path fill="currentColor" d="M9.6 5C6 6.6 3.5 9.8 3.5 13.9c0 3 1.8 5.1 4.3 5.1 2.1 0 3.7-1.6 3.7-3.7 0-2-1.4-3.5-3.3-3.6.3-1.9 1.9-3.6 4-4.6L9.6 5Zm9.5 0c-3.6 1.6-6.1 4.8-6.1 8.9 0 3 1.8 5.1 4.3 5.1 2.1 0 3.7-1.6 3.7-3.7 0-2-1.4-3.5-3.3-3.6.3-1.9 1.9-3.6 4-4.6L19.1 5Z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7 10 3 2.5L7 15M12.5 15.5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.5 9.6 4.5 4.5 0 0 0 7 18.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m10 13.5 1.5 1.5 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3 12.5 9 5 9-5M3 16.5l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19 4 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m13.5 7 3.5 3.5" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.4 7.5 9.5 4.3-1.1 7.5-5 7.5-9.5V6L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M14 4.5c2.5-1 5-1.2 5.5-.5s.5 3-.5 5.5L13 16l-5-5 6-6.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 11 4.5 10.5 7 8h4M13 16l.5 3.5L16 17v-4M6.5 17.5 4 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.5" cy="8.5" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20.5c1.2-3.8 4.3-5.5 8-5.5s6.8 1.7 8 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-in"viewBox="0 0 24 24"><path fill="currentColor" d="M4.5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3 8.8h3V21H3V8.8Zm5.2 0h2.9v1.7c.4-.8 1.4-1.9 3.3-1.9 3 0 3.6 2 3.6 4.6V21h-3v-6.8c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-3V8.8Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19L12 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+<!-- /build:sprite -->
+
+  <!-- build:header -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="LogicBolts home">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-bolt"/></svg>
+      <span>Logic<b>Bolts</b></span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="../../apps/" aria-current="page">Our apps</a>
+      <a href="../../work/">Client work</a>
+      <a href="../../services/">Services</a>
+      <a href="../../ai-development/">How we build</a>
+      <a href="../../about/">About</a>
+      <a class="btn btn--sm" href="../../contact/">Start a project</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme" aria-pressed="false">
+        <svg class="icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">
+        <svg aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- /build:header -->
+
+  <main id="main">
+    <section class="hero app-hero" aria-labelledby="app-title">
+      <div class="wrap hero-grid">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> <span aria-hidden="true">/</span> <a href="../../apps/">Apps</a> <span aria-hidden="true">/</span> <span aria-current="page">Kalmdew</span></nav>
+          <img class="app-hero-icon" src="assets/icon-192.png" alt="Kalmdew app icon" width="88" height="88">
+          <p class="eyebrow">Mood &amp; self-care · iPhone and Android · Coming soon</p>
+          <h1 id="app-title">A calm minute for your mood, every day</h1>
+          <p class="hero-lede">Kalmdew is a gentle daily check-in. Log how you feel, sip some water, take a breath, and slowly see the patterns in your days. Your journal stays encrypted on your phone.</p>
+          <div class="hero-ctas">
+            <a class="btn" href="../../contact/?topic=Notify%20me%20when%20Kalmdew%20launches" data-topic="Notify me when Kalmdew launches">Notify me at launch</a>
+            <a class="btn btn--ghost" href="faq.html">Read the FAQ</a>
+          </div>
+          <div class="notice notice--hero" role="note">
+            <svg aria-hidden="true"><use href="#i-alert"/></svg>
+            <div>
+              <p><strong>Kalmdew is a self-care and mood-tracking app, not a healthcare app.</strong> It doesn't diagnose, treat or fix any illness or condition. For health concerns, talk to a doctor or qualified professional.</p>
+              <p><strong>In an emergency, call 112 (India), 911 (US) or your local emergency number.</strong> Tele-MANAS India: 14416 · US/Canada: 988.</p>
+            </div>
+          </div>
+        </div>
+        <div class="app-hero-shot app-hero-shot--icon">
+          <img src="assets/icon-512.png" alt="Kalmdew icon: three dewdrops showing a happy, a calm and a sad mood" width="512" height="512" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">Features</p>
+          <h2 id="features-title">Small habits that help you notice how you feel</h2>
+          <p>Everything is designed to take a minute, feel calm, and stay private.</p>
+        </div>
+        <div class="grid services-grid services-grid--3">
+          <article class="service reveal"><div class="service-icon"><svg aria-hidden="true"><use href="#i-heart"/></svg></div><h3>Mood check-ins</h3><p>Pick how you feel on a mood wheel, add feelings and context, and write or record a short note. See your week and month at a glance.</p></article>
+          <article class="service reveal" style="--d:.06s"><div class="service-icon"><svg aria-hidden="true"><use href="#i-drop"/></svg></div><h3>Water, gently</h3><p>Tap a cup, glass or bottle and watch it pour. Kalmdew suggests a daily goal from your body weight and climate, and you can change it.</p></article>
+          <article class="service reveal" style="--d:.12s"><div class="service-icon"><svg aria-hidden="true"><use href="#i-ai"/></svg></div><h3>Breathe and meditate</h3><p>Guided breathing and flowing-ink meditations with calming sounds, from 5 to 15 minutes. Mindful minutes can save to Apple Health.</p></article>
+          <article class="service reveal"><div class="service-icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></div><h3>Private by design</h3><p>No account. Your check-ins, notes and voice recordings live in an encrypted vault on your phone, behind Face ID or your passcode if you like.</p></article>
+          <article class="service reveal" style="--d:.06s"><div class="service-icon"><svg aria-hidden="true"><use href="#i-growth"/></svg></div><h3>Patterns, not judgements</h3><p>See how sleep, steps and water line up with your mood. Optional reflections help you put words to the week.</p></article>
+          <article class="service reveal" style="--d:.12s"><div class="service-icon"><svg aria-hidden="true"><use href="#i-cloud"/></svg></div><h3>Your backup, your key</h3><p>Back up to your own Google Drive, encrypted with a passphrase only you know. Export a PDF summary to share with someone you trust.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">One minute, three gentle steps</h2>
+        </div>
+        <ol class="process process--3">
+          <li class="reveal"><span class="dot" aria-hidden="true"></span><h3>Check in</h3><p>Choose your mood and, if you want, add a note or a voice memo.</p></li>
+          <li class="reveal" style="--d:.06s"><span class="dot" aria-hidden="true"></span><h3>Top up</h3><p>Log a glass of water and take a slow breath before you move on.</p></li>
+          <li class="reveal" style="--d:.12s"><span class="dot" aria-hidden="true"></span><h3>Notice</h3><p>Come back to your history to see what tends to lift or lower your days.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="care" aria-labelledby="care-title">
+      <div class="wrap">
+        <div class="doc">
+          <div class="notice" role="note">
+            <svg aria-hidden="true"><use href="#i-alert"/></svg>
+            <div>
+              <h2 id="care-title">Kalmdew supports self-care. It is not medical care.</h2>
+              <p>Kalmdew helps you track and reflect on your mood. It is not a healthcare, diagnosis or treatment app, and it can't fix an illness, a mental health condition or any other problem. Its insights, reflections and AI replies are general information, not medical, psychological or professional advice.</p>
+              <p>If you're struggling, or worried about your health, please talk to a doctor, therapist, counsellor or another qualified person, or someone you trust.</p>
+              <p><strong>If you or someone else is in danger, call your local emergency number now</strong>: 112 in India, 911 in the US, 999 in the UK. India's free mental health helpline Tele-MANAS is 14416 (24/7). In the US or Canada, call or text 988.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions, answered</h2>
+        </div>
+        <div class="faq">
+          <!-- Keep these in sync with the FAQPage JSON-LD in <head>. -->
+          <details><summary>Is Kalmdew a medical or mental health treatment app?</summary><p>No. Kalmdew helps you notice and record how you feel. It does not diagnose, treat, cure or prevent any illness or condition, and it is not a substitute for a doctor, therapist or other qualified professional.</p></details>
+          <details><summary>What should I do in an emergency?</summary><p>Don't use Kalmdew. Call your local emergency number (112 in India, 911 in the US) or go to the nearest hospital. In India you can also call Tele-MANAS on 14416, and in the US or Canada call or text 988.</p></details>
+          <details><summary>Who can read my journal?</summary><p>Only you. Check-ins, notes and voice recordings are stored in an encrypted vault on your phone. We have no account system and no server copy of your journal.</p></details>
+          <details><summary>Does Kalmdew use AI?</summary><p>Optionally. The reflection and coach features can use Google's Gemini through Firebase, or run on your device. You can switch cloud AI off in Settings. AI replies can be wrong and are never medical advice.</p></details>
+          <details><summary>When will Kalmdew be available?</summary><p>Kalmdew is coming soon to the App Store and Google Play. Tap Notify me at launch and we'll email you when it's out.</p></details>
+        </div>
+        <p class="fine-print"><a href="faq.html">All questions</a> · <a href="support.html">Support</a> · <a href="privacy-policy.html">Privacy policy</a> · <a href="terms.html">Terms &amp; conditions</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Be the first to try Kalmdew</h2>
+            <p>We'll send one email when it's on the App Store and Google Play. No spam.</p>
+          </div>
+          <a class="btn" href="../../contact/?topic=Notify%20me%20when%20Kalmdew%20launches" data-topic="Notify me when Kalmdew launches">Notify me at launch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- build:more-apps -->
+<link rel="stylesheet" href="../../assets/css/more-apps.css?v=a9ac47f453">
+<section class="lb-more" aria-labelledby="lb-more-title">
+  <div class="lb-more__wrap">
+    <h2 id="lb-more-title">More apps from <a href="../../">LogicBolts</a></h2>
+    <div class="lb-more__grid">
+      <a class="lb-more__card" href="../../apps/petos/">
+        <img src="../../assets/img/apps/petos-icon.webp" alt="" width="48" height="48" loading="lazy">
+        <span><strong>Pet OS</strong> <em class="lb-more__status lb-more__status--soon">Coming soon</em><br>Senior pet care, simplified.</span>
+      </a>
+      <a class="lb-more__card" href="../../apps/classmate/">
+        <img src="../../assets/img/apps/classmate-icon.webp" alt="" width="48" height="48" loading="lazy">
+        <span><strong>ClassMate+</strong> <em class="lb-more__status lb-more__status--live">Live</em><br>A free student planner for homework, exams, classes and study streaks.</span>
+      </a>
+      <a class="lb-more__card" href="../../apps/pennytrailtracker/">
+        <img src="../../assets/img/apps/pennytrail-icon.webp" alt="" width="48" height="48" loading="lazy">
+        <span><strong>PennyTrailTracker</strong> <em class="lb-more__status lb-more__status--live">Live</em><br>An expense tracker that does the typing for you.</span>
+      </a>
+      <a class="lb-more__card" href="../../apps/bolbolo/">
+        <img src="../../assets/img/apps/bolbolo-icon.webp" alt="" width="48" height="48" loading="lazy">
+        <span><strong>BolBolo</strong> <em class="lb-more__status lb-more__status--soon">Coming soon</em><br>Spoken English adventures for kids.</span>
+      </a>
+    </div>
+    <p class="lb-more__all"><a href="../../apps/">See all LogicBolts apps →</a></p>
+  </div>
+</section>
+<!-- /build:more-apps -->
+
+  <!-- build:footer -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../../" aria-label="LogicBolts home"><svg class="brand-mark" aria-hidden="true"><use href="#i-bolt"/></svg><span>Logic<b>Bolts</b></span></a>
+        <p>An app studio in Chandigarh, India building mobile, web and AI products for ourselves and for clients worldwide.</p>
+        <div class="socials">
+          <a href="https://twitter.com/LogicBolts" target="_blank" rel="noopener" aria-label="LogicBolts on X"><svg aria-hidden="true"><use href="#i-x"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=100090143559858" target="_blank" rel="noopener" aria-label="LogicBolts on Facebook"><svg aria-hidden="true"><use href="#i-fb"/></svg></a>
+          <a href="https://www.instagram.com/logicbolts/" target="_blank" rel="noopener" aria-label="LogicBolts on Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+          <a href="https://www.linkedin.com/in/logic-bolts-531b581ba/" target="_blank" rel="noopener" aria-label="LogicBolts on LinkedIn"><svg aria-hidden="true"><use href="#i-in"/></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Our apps">
+        <h2>Our apps</h2>
+        <ul>
+        <li><a href="../../apps/kalmdew/">Kalmdew</a></li>
+        <li><a href="../../apps/petos/">Pet OS</a></li>
+        <li><a href="../../apps/classmate/">ClassMate+</a></li>
+        <li><a href="../../apps/pennytrailtracker/">PennyTrailTracker</a></li>
+        <li><a href="../../apps/bolbolo/">BolBolo</a></li>
+        <li><a href="../../apps/">All apps</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="../../work/">Client work</a></li>
+          <li><a href="../../about/">About us</a></li>
+          <li><a href="../../about/#process">How we work</a></li>
+          <li><a href="../../ai-development/">How we build with AI</a></li>
+          <li><a href="../../contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Services">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="../../services/mobile-app-development/">Mobile app development</a></li>
+          <li><a href="../../services/web-development/">Web development</a></li>
+          <li><a href="../../services/ai-features/">AI features &amp; integrations</a></li>
+          <li><a href="../../services/digital-marketing/">Digital marketing</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Support and legal">
+        <h2>Support &amp; legal</h2>
+        <ul>
+          <li><a href="../../apps/classmate/help.html">ClassMate+ help</a></li>
+          <li><a href="../../apps/pennytrailtracker/faq.html">PennyTrailTracker FAQ</a></li>
+          <li><a href="../../apps/petos/legal.html">Pet OS legal</a></li>
+          <li><a href="../../apps/bolbolo/privacy.html">BolBolo privacy</a></li>
+          <li><a href="../../apps/kalmdew/support.html">Kalmdew support</a></li>
+          <li><a href="../../privacy_policy.html">Privacy policy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> LogicBolts. All rights reserved.</span>
+      <span>Made in Chandigarh, India</span>
+    </div>
+  </div>
+</footer>
+<!-- /build:footer -->
+</body>
+</html>

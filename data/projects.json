@@ -2,6 +2,32 @@
   "$comment": "Single source of truth for apps and client work. Edit this file, then run `node tools/build.mjs`. Products render in this order. status: live | soon. A product with 2+ shots renders as a wide feature card on the home page.",
   "products": [
     {
+      "slug": "kalmdew",
+      "name": "Kalmdew",
+      "status": "soon",
+      "color": "#1fb6c9",
+      "categories": [
+        "Wellbeing"
+      ],
+      "chips": [
+        "Mood & self-care",
+        "iPhone · Android"
+      ],
+      "summary": "A calm daily check-in for your mood, water and sleep. Notice patterns, breathe, meditate and keep a private journal that stays encrypted on your phone.",
+      "features": [
+        "Mood check-ins with an encrypted journal and voice notes",
+        "Water tracking with a goal that fits you",
+        "Guided breathing and flowing meditations"
+      ],
+      "icon": "/assets/img/apps/kalmdew-icon.webp",
+      "shots": [],
+      "url": "/apps/kalmdew/",
+      "linkLabel": "Explore Kalmdew",
+      "notifyTopic": "Notify me when Kalmdew launches",
+      "appStore": null,
+      "playStore": null
+    },
+    {
       "slug": "petos",
       "name": "Pet OS",
       "status": "soon",
